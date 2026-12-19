@@ -31,13 +31,13 @@ const GAMES: Game[] = [
   },
   {
     title: 'Zoom',
-    description: 'Adivina la carta viendo solo un detalle de su arte.',
+    description: 'Adivina cualquier carta del juego viendo solo un detalle de su arte.',
     icon: 'ZoomIn',
     href: '/dinamicas/zoom',
   },
   {
     title: 'Adivina el efecto',
-    description: 'Lee el texto de la carta y di su nombre.',
+    description: 'Lee el texto de cualquier carta del juego y di su nombre.',
     icon: 'FileText',
     href: '/dinamicas/adivina-efecto',
   },

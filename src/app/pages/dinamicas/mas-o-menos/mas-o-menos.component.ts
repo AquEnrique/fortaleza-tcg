@@ -18,7 +18,11 @@ const HELP: HowToPlay = {
     'Si aciertas, tu racha sube y el monstruo de la derecha pasa a la izquierda. Si empatan, también cuenta como acierto.',
     'Al primer error se acaba la racha. Pasa el dispositivo al siguiente jugador.',
   ],
-  tips: ['Por equipos: cada equipo juega su racha y gana la más larga de 3 intentos.', 'La mejor racha queda guardada en este dispositivo.'],
+  tips: [
+    'Puede salir cualquier monstruo del juego con ATK numérico.',
+    'Por equipos: cada equipo juega su racha y gana la más larga de 3 intentos.',
+    'La mejor racha queda guardada en este dispositivo.',
+  ],
 };
 
 /** Higher-or-lower on monster ATK, with a streak counter. */
@@ -29,6 +33,7 @@ const HELP: HowToPlay = {
   templateUrl: './mas-o-menos.component.html',
 })
 export class MasOMenosComponent extends CardGame {
+  protected readonly pool = 'random';
   protected readonly help = HELP;
   // Art only: the full card image has the ATK printed on it.
   protected readonly artUrl = cardArtUrl;
@@ -46,8 +51,8 @@ export class MasOMenosComponent extends CardGame {
     return card.isMonster && card.atk !== null;
   }
 
-  protected onReady(): void {
-    this.restart();
+  protected onReady(): Promise<void> {
+    return this.restart();
   }
 
   protected guess(higher: boolean): void {
@@ -63,24 +68,29 @@ export class MasOMenosComponent extends CardGame {
     }
   }
 
-  protected continue(): void {
-    this.left.set(this.right());
-    this.right.set(this.drawOther(this.right()!));
-    this.correct.set(null);
+  protected continue(): Promise<void> {
+    return this.run(async () => {
+      const next = await this.drawOther(this.right()!);
+      this.left.set(this.right());
+      this.right.set(next);
+      this.correct.set(null);
+    });
   }
 
-  protected restart(): void {
-    const first = this.deck.draw();
-    this.left.set(first);
-    this.right.set(this.drawOther(first));
-    this.streak.set(0);
-    this.correct.set(null);
+  protected restart(): Promise<void> {
+    return this.run(async () => {
+      const first = await this.draw();
+      this.right.set(await this.drawOther(first));
+      this.left.set(first);
+      this.streak.set(0);
+      this.correct.set(null);
+    });
   }
 
-  /** Draws a card other than `card`, in case the deck reshuffles right onto it. */
-  private drawOther(card: DrawnCard): DrawnCard {
-    let next = this.deck.draw();
-    while (next.name === card.name) next = this.deck.draw();
+  /** Draws a card other than `card`, so both sides never show the same monster. */
+  private async drawOther(card: DrawnCard): Promise<DrawnCard> {
+    let next = await this.draw();
+    while (next.name === card.name) next = await this.draw();
     return next;
   }
 }

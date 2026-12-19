@@ -1,39 +1,58 @@
 import { PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { CardDeck, DinamicasCardsService, type PoolCard } from './dinamicas-cards.service';
+import { ActivatedRoute } from '@angular/router';
+import { DinamicasCardsService, type CardSource, type DrawnCard, type PoolCard } from './dinamicas-cards.service';
 
 /**
- * Base for every Dinámicas game: loads the shared pool (browser only), builds a deck
- * from the cards the game can use, then calls onReady().
+ * Base for every Dinámicas game: sets up the card source (browser only), then calls
+ * onReady() to deal the first card. Card draws go through run() so a network failure
+ * mid-game shows the retry screen instead of breaking silently.
  */
 export abstract class CardGame {
   private readonly cards = inject(DinamicasCardsService);
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  /** Route path, so each game keeps its own no-repeat deck. */
+  private readonly gameKey = inject(ActivatedRoute).snapshot.routeConfig?.path ?? '';
+  private source: CardSource | null = null;
 
   protected readonly status = signal<'loading' | 'ready' | 'error'>('loading');
-  protected deck!: CardDeck;
+
+  /** 'list': the curated Dinámicas list. 'random': any card in the game. */
+  protected abstract readonly pool: 'list' | 'random';
 
   constructor() {
-    if (this.isBrowser) this.loadCards();
+    // Deferred so subclass fields (pool, config) are initialized first.
+    if (isPlatformBrowser(inject(PLATFORM_ID))) queueMicrotask(() => this.loadCards());
   }
 
   protected async loadCards(): Promise<void> {
     this.status.set('loading');
-    try {
-      const pool = (await this.cards.load()).filter((card) => this.accepts(card));
-      this.deck = new CardDeck(pool);
+    await this.run(async () => {
+      const accept = (card: PoolCard) => this.accepts(card);
+      this.source =
+        this.pool === 'list' ? await this.cards.listDeck(this.gameKey, accept) : this.cards.randomCards(accept);
+      await this.onReady();
       this.status.set('ready');
-      this.onReady();
+    });
+  }
+
+  protected draw(): Promise<DrawnCard> {
+    return this.source!.draw();
+  }
+
+  protected async run(task: () => Promise<void>): Promise<void> {
+    try {
+      await task();
     } catch (error) {
-      console.error('Failed to load Dinámicas cards:', error);
+      console.error('Dinámicas: failed to load cards:', error);
       this.status.set('error');
     }
   }
 
-  /** Which cards from the pool this game can use. */
+  /** Which cards this game can use. */
   protected accepts(_card: PoolCard): boolean {
     return true;
   }
 
-  protected abstract onReady(): void;
+  /** Deal the first card(s). */
+  protected abstract onReady(): Promise<void>;
 }

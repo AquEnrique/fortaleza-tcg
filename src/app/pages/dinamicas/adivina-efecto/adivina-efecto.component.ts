@@ -18,6 +18,7 @@ const HELP: HowToPlay = {
   ],
   tips: [
     'Para hacerlo más difícil, da un punto extra a quien la adivine con solo la primera frase.',
+    'Puede salir cualquier carta del juego, no solo las conocidas.',
     'El texto está en inglés, como en la carta impresa.',
   ],
 };
@@ -36,6 +37,7 @@ function escapeRegExp(text: string): string {
   templateUrl: './adivina-efecto.component.html',
 })
 export class AdivinaEfectoComponent extends CardGame {
+  protected readonly pool = 'random';
   protected readonly help = HELP;
   protected readonly current = signal<DrawnCard | null>(null);
   protected readonly revealed = signal(false);
@@ -47,12 +49,15 @@ export class AdivinaEfectoComponent extends CardGame {
     return card.desc.replace(new RegExp(escapeRegExp(card.name), 'gi'), REDACTED);
   });
 
-  protected onReady(): void {
-    this.next();
+  protected onReady(): Promise<void> {
+    return this.next();
   }
 
-  protected next(): void {
-    this.revealed.set(false);
-    this.current.set(this.deck.draw());
+  protected next(): Promise<void> {
+    return this.run(async () => {
+      const card = await this.draw();
+      this.revealed.set(false);
+      this.current.set(card);
+    });
   }
 }

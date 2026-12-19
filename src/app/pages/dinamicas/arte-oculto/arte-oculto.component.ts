@@ -12,6 +12,7 @@ interface HiddenArtConfig {
   icon: string;
   /** How the art is hidden: heavy blur, or a close-up that zooms out. */
   mode: 'blur' | 'zoom';
+  pool: 'list' | 'random';
   help: HowToPlay;
 }
 
@@ -29,6 +30,7 @@ const SHARED_STEPS = [
 const QUIEN_ES: HiddenArtConfig = {
   icon: 'Eye',
   mode: 'blur',
+  pool: 'list',
   help: {
     title: '¿Quién es ese monstruo?',
     players: 'Todos contra todos o por equipos. Alguien lleva la cuenta de los puntos.',
@@ -40,11 +42,12 @@ const QUIEN_ES: HiddenArtConfig = {
 const ZOOM: HiddenArtConfig = {
   icon: 'ZoomIn',
   mode: 'zoom',
+  pool: 'random',
   help: {
     title: 'Zoom',
     players: 'Todos contra todos o por equipos. Alguien lleva la cuenta de los puntos.',
     steps: SHARED_STEPS,
-    tips: ['El acercamiento cae en una parte al azar del arte: a veces es un detalle muy raro.'],
+    tips: ['Puede salir cualquier carta del juego, no solo las conocidas.', 'El acercamiento cae en una parte al azar del arte: a veces es un detalle muy raro.'],
   },
 };
 
@@ -59,6 +62,7 @@ const CONFIGS: Record<string, HiddenArtConfig> = { 'quien-es': QUIEN_ES, zoom: Z
 })
 export class ArteOcultoComponent extends CardGame {
   protected readonly config = CONFIGS[inject(ActivatedRoute).snapshot.data['game']];
+  protected readonly pool = this.config.pool;
   protected readonly levels = this.config.mode === 'blur' ? BLUR_PX.length : ZOOM_SCALE.length;
 
   protected readonly current = signal<DrawnCard | null>(null);
@@ -78,19 +82,22 @@ export class ArteOcultoComponent extends CardGame {
   protected readonly artUrl = cardArtUrl;
   protected readonly imageUrl = cardImageUrl;
 
-  protected onReady(): void {
-    this.next();
+  protected onReady(): Promise<void> {
+    return this.next();
   }
 
   protected hint(): void {
     if (this.level() < this.levels - 1) this.level.update((l) => l + 1);
   }
 
-  protected next(): void {
-    const pick = () => 20 + Math.round(Math.random() * 60);
-    this.origin.set(`${pick()}% ${pick()}%`);
-    this.level.set(0);
-    this.revealed.set(false);
-    this.current.set(this.deck.draw());
+  protected next(): Promise<void> {
+    return this.run(async () => {
+      const card = await this.draw();
+      const pick = () => 20 + Math.round(Math.random() * 60);
+      this.origin.set(`${pick()}% ${pick()}%`);
+      this.level.set(0);
+      this.revealed.set(false);
+      this.current.set(card);
+    });
   }
 }
