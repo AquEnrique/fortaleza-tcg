@@ -1,0 +1,49 @@
+<main class="flex min-h-0 flex-1 flex-col items-center gap-4 p-3 sm:p-4">
+  <app-game-header [icon]="config.icon" [help]="config.help" />
+
+  @if (status() !== 'ready') {
+    <app-pool-status [status]="status() === 'error' ? 'error' : 'loading'" (retry)="loadCards()" />
+  } @else {
+    <div class="flex w-full max-w-xl flex-col items-center gap-2">
+      <span
+        class="font-score text-6xl font-bold tabular-nums sm:text-7xl"
+        [class.text-destructive]="timer.remaining() <= 10"
+        [class.animate-pulse]="timer.running() && timer.remaining() <= 10"
+        >{{ timer.label() }}</span
+      >
+      <div class="h-2 w-full overflow-hidden rounded-full bg-muted">
+        <div
+          class="h-full transition-[width] duration-1000 ease-linear"
+          [class.bg-primary]="timer.remaining() > 10"
+          [class.bg-destructive]="timer.remaining() <= 10"
+          [style.width.%]="timer.progress()"
+        ></div>
+      </div>
+      @if (timer.remaining() === 0) {
+        <p class="font-semibold text-destructive">¡Tiempo!</p>
+      }
+      <div class="flex gap-2">
+        <button appButton (click)="timer.toggle()">
+          <lucide-icon [name]="timer.running() ? 'StopCircle' : 'Play'" [size]="16" />
+          {{ timer.running() ? 'Pausar' : timer.remaining() === 0 ? 'Otra vez' : 'Iniciar' }}
+        </button>
+        <button appButton variant="outline" (click)="timer.reset()">
+          <lucide-icon name="RotateCcw" [size]="16" />
+          Reiniciar
+        </button>
+      </div>
+    </div>
+
+    @if (current(); as card) {
+      <div class="flex min-h-0 w-full max-w-xs flex-1 flex-col items-center gap-2">
+        <img [src]="imageUrl(card.imageId)" [alt]="card.name" class="min-h-0 w-full flex-1 rounded-lg object-contain shadow-lg" />
+        <p class="text-center text-lg font-semibold">{{ card.name }}</p>
+      </div>
+    }
+
+    <button appButton variant="secondary" class="w-full max-w-xl" (click)="nextCard()">
+      <lucide-icon name="SkipForward" [size]="16" />
+      Nueva carta
+    </button>
+  }
+</main>

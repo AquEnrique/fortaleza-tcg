@@ -1,0 +1,47 @@
+<main class="flex min-h-0 flex-1 flex-col items-center gap-4 p-3 sm:p-4">
+  <app-game-header icon="FileText" [help]="help" />
+  <app-pool-toggle [value]="pool()" randomLabel="Todas las cartas" (changed)="changePool($event)" />
+
+  @if (status() !== 'ready') {
+    <app-pool-status [status]="status() === 'error' ? 'error' : 'loading'" (retry)="loadCards()" />
+  } @else if (current()) {
+    @let card = current()!;
+    @if (!revealed()) {
+      <p class="text-sm text-muted-foreground">
+        Pistas {{ cluesShown() }} de {{ clues().length }} ·
+        <span class="font-semibold text-primary">vale {{ points() }} {{ points() === 1 ? 'punto' : 'puntos' }}</span>
+      </p>
+      <div class="w-full max-w-xl overflow-y-auto rounded-xl border-2 border-border bg-muted/30 p-4 sm:p-6">
+        <p class="whitespace-pre-line text-base leading-relaxed sm:text-lg">{{ text() }}</p>
+      </div>
+      @if (visibleClues().length) {
+        <ul class="grid w-full max-w-xl gap-2">
+          @for (clue of visibleClues(); track clue.label) {
+            <li class="rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-sm">
+              <span class="font-semibold text-primary">{{ clue.label }}:</span> {{ clue.value }}
+            </li>
+          }
+        </ul>
+      }
+      <div class="grid w-full max-w-xl grid-cols-2 gap-2">
+        <button appButton variant="outline" [disabled]="cluesShown() === clues().length" (click)="cluesShown.set(cluesShown() + 1)">
+          <lucide-icon name="Search" [size]="16" />
+          Pista
+        </button>
+        <button appButton (click)="revealed.set(true)">
+          <lucide-icon name="Eye" [size]="16" />
+          Revelar
+        </button>
+      </div>
+    } @else {
+      <div class="flex min-h-0 w-full max-w-xs flex-1 flex-col items-center gap-2">
+        <img [src]="imageUrl(card.imageId)" [alt]="card.name" class="min-h-0 w-full flex-1 rounded-lg object-contain shadow-lg" />
+        <p class="text-center text-lg font-semibold">{{ card.name }}</p>
+      </div>
+      <button appButton class="w-full max-w-xl" (click)="next()">
+        <lucide-icon name="SkipForward" [size]="16" />
+        Siguiente
+      </button>
+    }
+  }
+</main>
