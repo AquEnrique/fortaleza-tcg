@@ -25,5 +25,14 @@ export const routes: Routes = [
     path: 'amigo-seteado',
     loadComponent: () => import('./pages/amigo-seteado/amigo-seteado.component').then((m) => m.AmigoSeteadoComponent),
   },
+  {
+    path: 'dinamicas',
+    loadComponent: () => import('./pages/dinamicas/dinamicas.component').then((m) => m.DinamicasComponent),
+  },
+  {
+    path: 'dinamicas/pinturillo',
+    loadComponent: () =>
+      import('./pages/dinamicas/pinturillo/pinturillo.component').then((m) => m.PinturilloComponent),
+  },
   { path: '**', redirectTo: '' },
 ];
