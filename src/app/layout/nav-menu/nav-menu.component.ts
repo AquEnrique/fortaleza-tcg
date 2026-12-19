@@ -18,6 +18,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: '/life-points', label: 'Puntos de Vida', icon: 'Heart', requiresRunning: false },
   { href: '/angelechy', label: 'Angelechy', icon: 'Crown', requiresRunning: false },
   { href: '/amigo-seteado', label: 'Amigo Seteado', icon: 'Gift', requiresRunning: false },
+  { href: '/dinamicas', label: 'Dinámicas', icon: 'Layers', requiresRunning: false },
 ];
 
 /**
