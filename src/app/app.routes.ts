@@ -43,15 +43,11 @@ export const routes: Routes = [
   },
   {
     path: 'dinamicas/quien-es',
-    data: { game: 'quien-es' },
-    loadComponent: () =>
-      import('./pages/dinamicas/arte-oculto/arte-oculto.component').then((m) => m.ArteOcultoComponent),
+    loadComponent: () => import('./pages/dinamicas/quien-es/quien-es.component').then((m) => m.QuienEsComponent),
   },
   {
     path: 'dinamicas/zoom',
-    data: { game: 'zoom' },
-    loadComponent: () =>
-      import('./pages/dinamicas/arte-oculto/arte-oculto.component').then((m) => m.ArteOcultoComponent),
+    loadComponent: () => import('./pages/dinamicas/zoom/zoom.component').then((m) => m.ZoomComponent),
   },
   {
     path: 'dinamicas/adivina-efecto',

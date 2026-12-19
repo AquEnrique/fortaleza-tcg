@@ -3,6 +3,8 @@ import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { DinamicasCardsService, type CardSource, type DrawnCard, type PoolCard } from './dinamicas-cards.service';
 
+export type PoolMode = 'list' | 'random';
+
 /**
  * Base for every Dinámicas game: sets up the card source (browser only), then calls
  * onReady() to deal the first card. Card draws go through run() so a network failure
@@ -16,8 +18,9 @@ export abstract class CardGame {
 
   protected readonly status = signal<'loading' | 'ready' | 'error'>('loading');
 
-  /** 'list': the curated Dinámicas list. 'random': any card in the game. */
-  protected abstract readonly pool: 'list' | 'random';
+  /** 'list': the curated Dinámicas list. 'random': any card in the game. Subclasses
+      set their default in the constructor; games with a mode toggle call changePool(). */
+  protected readonly pool = signal<PoolMode>('list');
 
   constructor() {
     // Deferred so subclass fields (pool, config) are initialized first.
@@ -29,10 +32,16 @@ export abstract class CardGame {
     await this.run(async () => {
       const accept = (card: PoolCard) => this.accepts(card);
       this.source =
-        this.pool === 'list' ? await this.cards.listDeck(this.gameKey, accept) : this.cards.randomCards(accept);
+        this.pool() === 'list' ? await this.cards.listDeck(this.gameKey, accept) : this.cards.randomCards(accept);
       await this.onReady();
       this.status.set('ready');
     });
+  }
+
+  protected changePool(mode: PoolMode): void {
+    if (mode === this.pool()) return;
+    this.pool.set(mode);
+    this.loadCards();
   }
 
   protected draw(): Promise<DrawnCard> {

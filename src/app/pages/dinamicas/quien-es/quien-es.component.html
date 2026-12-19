@@ -1,5 +1,6 @@
 <main class="flex min-h-0 flex-1 flex-col items-center gap-4 p-3 sm:p-4">
-  <app-game-header [icon]="config.icon" [help]="config.help" />
+  <app-game-header icon="Eye" [help]="help" />
+  <app-pool-toggle [value]="pool()" randomLabel="Todos los monstruos" (changed)="changePool($event)" />
 
   @if (status() !== 'ready') {
     <app-pool-status [status]="status() === 'error' ? 'error' : 'loading'" (retry)="loadCards()" />
@@ -14,8 +15,8 @@
         <img
           [src]="artUrl(card.imageId)"
           alt="Arte oculto"
-          class="h-full w-full object-cover transition-all duration-700 ease-out"
-          [style]="artStyle()"
+          class="h-full w-full scale-[1.15] object-cover transition-all duration-700 ease-out"
+          [style.filter]="blur()"
         />
       </div>
       <div class="grid w-full max-w-sm grid-cols-2 gap-2">

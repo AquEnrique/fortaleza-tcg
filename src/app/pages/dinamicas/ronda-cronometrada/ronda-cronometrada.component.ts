@@ -65,7 +65,6 @@ const CONFIGS: Record<string, TimedRoundConfig> = { pinturillo: PINTURILLO, mimi
 })
 export class RondaCronometradaComponent extends CardGame {
   protected readonly config = CONFIGS[inject(ActivatedRoute).snapshot.data['game']];
-  protected readonly pool = 'list';
   protected readonly timer = new Countdown(this.config.seconds);
   protected readonly current = signal<DrawnCard | null>(null);
   protected readonly imageUrl = cardImageUrl;

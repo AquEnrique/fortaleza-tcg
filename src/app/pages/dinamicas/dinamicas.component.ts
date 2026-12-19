@@ -25,19 +25,19 @@ const GAMES: Game[] = [
   },
   {
     title: '¿Quién es ese monstruo?',
-    description: 'Adivina la carta a partir de su arte borroso.',
+    description: 'Adivina el monstruo a partir de su arte borroso.',
     icon: 'Eye',
     href: '/dinamicas/quien-es',
   },
   {
     title: 'Zoom',
-    description: 'Adivina cualquier carta del juego viendo solo un detalle de su arte.',
+    description: 'Adivina la carta viendo distintas zonas de su arte.',
     icon: 'ZoomIn',
     href: '/dinamicas/zoom',
   },
   {
     title: 'Adivina el efecto',
-    description: 'Lee el texto de cualquier carta del juego y di su nombre.',
+    description: 'Lee el texto de la carta y di su nombre, con pistas si hace falta.',
     icon: 'FileText',
     href: '/dinamicas/adivina-efecto',
   },

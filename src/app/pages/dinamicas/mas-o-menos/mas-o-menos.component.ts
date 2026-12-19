@@ -33,7 +33,6 @@ const HELP: HowToPlay = {
   templateUrl: './mas-o-menos.component.html',
 })
 export class MasOMenosComponent extends CardGame {
-  protected readonly pool = 'random';
   protected readonly help = HELP;
   // Art only: the full card image has the ATK printed on it.
   protected readonly artUrl = cardArtUrl;
@@ -47,8 +46,14 @@ export class MasOMenosComponent extends CardGame {
 
   protected readonly guessed = computed(() => this.correct() !== null);
 
+  constructor() {
+    super();
+    this.pool.set('random');
+  }
+
   protected override accepts(card: PoolCard): boolean {
-    return card.isMonster && card.atk !== null;
+    // Skip "?" ATK, which YGOPRODeck sends as null or a negative number.
+    return card.isMonster && card.atk !== null && card.atk >= 0;
   }
 
   protected onReady(): Promise<void> {
