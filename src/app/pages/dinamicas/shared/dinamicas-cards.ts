@@ -1,6 +1,6 @@
-// Card pool for Pinturillo. Names must match YGOPRODeck exactly (English TCG names):
+// Card pool shared by every Dinámicas game. Names must match YGOPRODeck exactly (English TCG names):
 // they're looked up there to get every printed artwork, so alternate arts show up at random.
-export const PINTURILLO_CARDS: string[] = [
+export const DINAMICAS_CARDS: string[] = [
   // Clásicas
   'Dark Magician',
   'Blue-Eyes White Dragon',

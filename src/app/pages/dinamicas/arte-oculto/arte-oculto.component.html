@@ -1,0 +1,42 @@
+<main class="flex min-h-0 flex-1 flex-col items-center gap-4 p-3 sm:p-4">
+  <app-game-header [icon]="config.icon" [help]="config.help" />
+
+  @if (status() !== 'ready') {
+    <app-pool-status [status]="status() === 'error' ? 'error' : 'loading'" (retry)="loadCards()" />
+  } @else if (current()) {
+    @let card = current()!;
+    @if (!revealed()) {
+      <p class="text-sm text-muted-foreground">
+        Pista {{ level() + 1 }} de {{ levels }} ·
+        <span class="font-semibold text-primary">vale {{ points() }} {{ points() === 1 ? 'punto' : 'puntos' }}</span>
+      </p>
+      <div class="aspect-square w-full max-w-sm overflow-hidden rounded-xl border-2 border-border bg-muted">
+        <img
+          [src]="artUrl(card.imageId)"
+          alt="Arte oculto"
+          class="h-full w-full object-cover transition-all duration-700 ease-out"
+          [style]="artStyle()"
+        />
+      </div>
+      <div class="grid w-full max-w-sm grid-cols-2 gap-2">
+        <button appButton variant="outline" [disabled]="level() === levels - 1" (click)="hint()">
+          <lucide-icon name="Search" [size]="16" />
+          Pista
+        </button>
+        <button appButton (click)="revealed.set(true)">
+          <lucide-icon name="Eye" [size]="16" />
+          Revelar
+        </button>
+      </div>
+    } @else {
+      <div class="flex min-h-0 w-full max-w-xs flex-1 flex-col items-center gap-2">
+        <img [src]="imageUrl(card.imageId)" [alt]="card.name" class="min-h-0 w-full flex-1 rounded-lg object-contain shadow-lg" />
+        <p class="text-center text-lg font-semibold">{{ card.name }}</p>
+      </div>
+      <button appButton class="w-full max-w-sm" (click)="next()">
+        <lucide-icon name="SkipForward" [size]="16" />
+        Siguiente
+      </button>
+    }
+  }
+</main>

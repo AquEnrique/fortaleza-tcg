@@ -18,28 +18,34 @@ const GAMES: Game[] = [
     href: '/dinamicas/pinturillo',
   },
   {
+    title: 'Mímica',
+    description: 'Actúa la carta sin hablar para que tu equipo la adivine.',
+    icon: 'Drama',
+    href: '/dinamicas/mimica',
+  },
+  {
     title: '¿Quién es ese monstruo?',
-    description: 'Adivina la carta a partir de su silueta.',
-    icon: 'Search',
-    href: null,
+    description: 'Adivina la carta a partir de su arte borroso.',
+    icon: 'Eye',
+    href: '/dinamicas/quien-es',
+  },
+  {
+    title: 'Zoom',
+    description: 'Adivina la carta viendo solo un detalle de su arte.',
+    icon: 'ZoomIn',
+    href: '/dinamicas/zoom',
   },
   {
     title: 'Adivina el efecto',
     description: 'Lee el texto de la carta y di su nombre.',
-    icon: 'Info',
-    href: null,
+    icon: 'FileText',
+    href: '/dinamicas/adivina-efecto',
   },
   {
     title: 'Más o menos ATK',
     description: '¿El siguiente monstruo tiene más o menos ATK?',
     icon: 'ArrowUpDown',
-    href: null,
-  },
-  {
-    title: 'Mímica de cartas',
-    description: 'Actúa la carta sin hablar para que tu equipo la adivine.',
-    icon: 'Hand',
-    href: null,
+    href: '/dinamicas/mas-o-menos',
   },
 ];
 

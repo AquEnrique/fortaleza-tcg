@@ -1,0 +1,27 @@
+<main class="flex min-h-0 flex-1 flex-col items-center gap-4 p-3 sm:p-4">
+  <app-game-header icon="FileText" [help]="help" />
+
+  @if (status() !== 'ready') {
+    <app-pool-status [status]="status() === 'error' ? 'error' : 'loading'" (retry)="loadCards()" />
+  } @else if (current()) {
+    @let card = current()!;
+    @if (!revealed()) {
+      <div class="w-full max-w-xl flex-1 overflow-y-auto rounded-xl border-2 border-border bg-muted/30 p-4 sm:p-6">
+        <p class="whitespace-pre-line text-base leading-relaxed sm:text-lg">{{ text() }}</p>
+      </div>
+      <button appButton class="w-full max-w-xl" (click)="revealed.set(true)">
+        <lucide-icon name="Eye" [size]="16" />
+        Revelar
+      </button>
+    } @else {
+      <div class="flex min-h-0 w-full max-w-xs flex-1 flex-col items-center gap-2">
+        <img [src]="imageUrl(card.imageId)" [alt]="card.name" class="min-h-0 w-full flex-1 rounded-lg object-contain shadow-lg" />
+        <p class="text-center text-lg font-semibold">{{ card.name }}</p>
+      </div>
+      <button appButton class="w-full max-w-xl" (click)="next()">
+        <lucide-icon name="SkipForward" [size]="16" />
+        Siguiente
+      </button>
+    }
+  }
+</main>

@@ -1,0 +1,61 @@
+<main class="flex min-h-0 flex-1 flex-col items-center gap-4 p-3 sm:p-4">
+  <app-game-header icon="ArrowUpDown" [help]="help" />
+
+  @if (status() !== 'ready') {
+    <app-pool-status [status]="status() === 'error' ? 'error' : 'loading'" (retry)="loadCards()" />
+  } @else if (left() && right()) {
+    <div class="flex gap-6 text-sm">
+      <span>Racha: <span class="font-score text-lg font-bold text-primary">{{ streak() }}</span></span>
+      <span class="flex items-center gap-1">
+        <lucide-icon name="Trophy" [size]="14" class="text-warning" />
+        Mejor: <span class="font-score text-lg font-bold">{{ best() }}</span>
+      </span>
+    </div>
+
+    <div class="grid w-full max-w-2xl grid-cols-2 gap-3 sm:gap-6">
+      @for (card of [left()!, right()!]; track card.name; let isRight = $last) {
+        <div class="flex flex-col items-center gap-2">
+          <img [src]="artUrl(card.imageId)" [alt]="card.name" class="aspect-square w-full max-w-xs rounded-lg object-cover shadow-lg" />
+          <p class="line-clamp-2 text-center text-sm font-semibold sm:text-base">{{ card.name }}</p>
+          @if (!isRight || guessed()) {
+            <p
+              class="font-score text-3xl font-bold sm:text-4xl"
+              [class.text-primary]="isRight && correct()"
+              [class.text-destructive]="isRight && correct() === false"
+            >
+              {{ card.atk }}
+            </p>
+          } @else {
+            <p class="font-score text-3xl font-bold text-muted-foreground sm:text-4xl">????</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="w-full max-w-2xl">
+      @if (!guessed()) {
+        <div class="grid grid-cols-2 gap-2">
+          <button appButton size="lg" (click)="guess(true)">
+            <lucide-icon name="ArrowUp" [size]="18" />
+            Más
+          </button>
+          <button appButton size="lg" variant="secondary" (click)="guess(false)">
+            <lucide-icon name="ArrowDown" [size]="18" />
+            Menos
+          </button>
+        </div>
+      } @else if (correct()) {
+        <button appButton size="lg" class="w-full" (click)="continue()">
+          <lucide-icon name="Check" [size]="18" />
+          ¡Correcto! Continuar
+        </button>
+      } @else {
+        <p class="mb-2 text-center font-semibold text-destructive">¡Fallaste! Racha final: {{ streak() }}</p>
+        <button appButton size="lg" variant="outline" class="w-full" (click)="restart()">
+          <lucide-icon name="RotateCcw" [size]="18" />
+          Volver a empezar
+        </button>
+      }
+    </div>
+  }
+</main>
