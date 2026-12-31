@@ -132,16 +132,6 @@ public sealed class ApiTests : IDisposable
         }
     }
 
-    [Fact]
-    public async Task Amigo_secreto_accepts_codes_however_they_are_typed()
-    {
-        await store.PutAsync("amigo-secreto/codigos/ABCD2345", new { persona = "ANA", destinatario = "LUIS" });
-        var ok = await client.PostAsJsonAsync("/api/amigo-secreto/revelar", new { code = " abcd-2345 " });
-        Assert.Contains("LUIS", await ok.Content.ReadAsStringAsync());
-        var unknown = await client.PostAsJsonAsync("/api/amigo-secreto/revelar", new { code = "ZZZZZZZZ" });
-        Assert.Equal(HttpStatusCode.BadRequest, unknown.StatusCode);
-    }
-
     private async Task<JsonElement> DrawAsync(string game, string pool, string? exclude = null, string session = "s")
     {
         var response = await client.PostAsJsonAsync("/api/dinamicas/draw", new { session, game, pool, exclude });

@@ -1,6 +1,6 @@
 # YGO Tournament Manager
 
-Gestor de torneos suizos de Yu-Gi-Oh!: registro de jugadores, emparejamientos automáticos o manuales, carga de resultados, tabla de clasificaciones con desempates (OTP, GW%, OGW%), vista de juez para administrar rondas, reloj de ronda con notificaciones, consulta de la lista de puntos de Genesys, y dos utilidades independientes (contador de life points y "Angelechy").
+Gestor de torneos suizos de Yu-Gi-Oh!: registro de jugadores, emparejamientos automáticos o manuales, carga de resultados, tabla de clasificaciones con desempates (OTP, GW%, OGW%), vista de juez para administrar rondas, reloj de ronda con notificaciones, y dos utilidades independientes (contador de life points y "Angelechy").
 
 Frontend en **Angular 19** (standalone components, signals, SSR) y **Tailwind CSS**; backend en **C#** (ASP.NET Core, .NET 10) en `api/`.
 
@@ -45,16 +45,6 @@ dotnet test api   # pruebas del backend, sin red
 
 Los comandos `npm` de abajo se ejecutan desde `frontend/`.
 
-## Lista de cartas de Genesys
-
-```bash
-npm run data:genesys   # regenera api/FortalezaTcg.Api/Data/genesys-cards.json
-```
-
-Descarga de la API de YGOPRODeck las cartas que cuestan puntos en Genesys (unas 750) y las
-normaliza a los campos que usa la vista. Hay que volver a correrlo cuando Konami actualice
-la lista de puntos y volver a desplegar el backend; el JSON guarda la fecha de generación y la vista la muestra al pie.
-
 ## Build de producción
 
 ```bash
@@ -88,16 +78,13 @@ Si el frontend se publica en otro dominio, agrégalo a `Cors:Origins` en `appset
 ## Estructura
 
 - `api/FortalezaTcg.Api/` — backend:
-  - `Domain/` — reglas puras: emparejamiento suizo, clasificaciones, cambios del torneo, búsqueda Genesys y juegos de Dinámicas.
+  - `Domain/` — reglas puras: emparejamiento suizo, clasificaciones, cambios del torneo y juegos de Dinámicas.
   - `Services/` — estado y orquestación; `Infrastructure/` — Firebase, YGOPRODeck y eventos en vivo; `Endpoints/` — rutas HTTP.
 
 - `frontend/src/app/core/` — modelos, cliente de la API y servicios (`TournamentService`, `ClockService`, etc.), independientes de la UI.
 - `frontend/src/app/ui/` — librería de componentes/directivas de UI reutilizables (botón, card, diálogos, tabs, tabla, etc.).
 - `frontend/src/app/features/tournament/` — componentes propios del torneo (registro, emparejamientos, tabla de posiciones, controles).
-- `frontend/src/app/pages/` — las 5 páginas enrutadas: torneo (`/`), juez (`/judge`), lista Genesys (`/genesys-list`), life points (`/life-points`) y Angelechy (`/angelechy`).
+- `frontend/src/app/pages/` — las páginas enrutadas: torneo (`/`), juez (`/judge`), life points (`/life-points`), Angelechy (`/angelechy`) y Dinámicas (`/dinamicas`).
 - `frontend/src/app/layout/` — cabecera, menú de navegación y reloj de ronda, compartidos por toda la app.
 
 La persistencia del torneo y del reloj de ronda la hace el backend contra Firebase Realtime Database (nodos `torneo` y `reloj`, vía REST), y avisa de cada cambio a todos los dispositivos por `/api/events` (server-sent events); los contadores de life points/Angelechy usan `localStorage`.
-
-La lista de Genesys es un dataset estático que el backend carga al arrancar; el filtrado, ordenamiento y
-agrupado viven en `api/FortalezaTcg.Api/Domain/Genesys.cs`.

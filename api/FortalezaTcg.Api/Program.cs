@@ -38,9 +38,7 @@ builder.Services.AddSingleton<ICardCatalog>(_ => new YgoProDeckClient(CreateHttp
 builder.Services.AddSingleton<EventHub>();
 builder.Services.AddSingleton<TournamentService>();
 builder.Services.AddSingleton<ClockService>();
-builder.Services.AddSingleton<GenesysService>();
 builder.Services.AddSingleton<DinamicasService>();
-builder.Services.AddSingleton<AmigoSecretoService>();
 
 var app = builder.Build();
 
@@ -57,8 +55,6 @@ var api = app.MapGroup("/api").WithMetadata(
 api.MapEvents();
 api.MapTournament();
 api.MapClock();
-api.MapGenesys();
 api.MapDinamicas();
-api.MapAmigoSecreto();
 
 app.Run();

@@ -9,7 +9,6 @@
     "watch": "npm run generate:api && node scripts/ng.mjs build --watch --configuration development",
     "test": "ng test",
     "generate:api": "openapi-typescript ../api/openapi.json -o src/app/core/api/schema.ts",
-    "data:genesys": "node scripts/fetch-genesys-cards.mjs",
     "serve:ssr:angular-app": "node dist/angular-app/server/server.mjs"
   },
   "private": true,
