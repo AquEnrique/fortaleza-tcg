@@ -1,0 +1,61 @@
+<footer class="fixed bottom-0 left-0 right-0 z-10 border-t bg-background/80 p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur-sm">
+  <div class="container mx-auto flex items-center justify-center gap-1 px-0 md:gap-2 md:px-8">
+    <input #fileInput type="file" class="hidden" accept=".json,application/json" (change)="handleFileChange($event)" />
+
+    @if (status === 'registration') {
+      <button appButton class="h-12 flex-col gap-0.5 px-1.5 text-[11px] md:h-10 md:flex-row md:gap-2 md:px-4 md:text-sm" variant="outline" (click)="handleImportClick()">
+        <lucide-icon name="Upload" [size]="16" />
+        Importar
+      </button>
+    }
+
+    <button appButton class="h-12 flex-col gap-0.5 px-1.5 text-[11px] md:h-10 md:flex-row md:gap-2 md:px-4 md:text-sm" variant="outline" (click)="handleSync()">
+      <lucide-icon name="RefreshCw" [size]="16" />
+      Sincronizar
+    </button>
+
+    @if (isJudgeView && status !== 'registration') {
+      <button appButton class="h-12 flex-col gap-0.5 px-1.5 text-[11px] md:h-10 md:flex-row md:gap-2 md:px-4 md:text-sm" variant="outline" (click)="handleCopy()" [class]="isChecklistCopyMode ? 'border-yellow-500 bg-yellow-400 text-black hover:bg-yellow-500 hover:text-black' : ''">
+        <lucide-icon name="Copy" [size]="16" />
+        Copiar
+      </button>
+    }
+
+    <div class="flex-grow"></div>
+
+    @if (status === 'registration') {
+      <button appButton class="h-12 flex-col gap-0.5 px-1.5 text-[11px] md:h-10 md:flex-row md:gap-2 md:px-4 md:text-sm" (click)="startTournament()" [disabled]="playerCount < 2">
+        <lucide-icon name="Play" [size]="16" />
+        <span>Iniciar<span class="hidden md:inline"> Torneo</span></span>
+      </button>
+    }
+
+    @if (isJudgeView && status === 'running' && !isViewingHistory && !clock.startTime()) {
+      <button appButton class="h-12 flex-col gap-0.5 px-1.5 text-[11px] md:h-10 md:flex-row md:gap-2 md:px-4 md:text-sm" (click)="handleStartTimer()">
+        <lucide-icon name="PlayCircle" [size]="16" />
+        <span>Iniciar<span class="hidden md:inline"> Reloj</span></span>
+      </button>
+    }
+
+    @if (isJudgeView && status === 'running' && !isViewingHistory && clock.startTime()) {
+      <button appButton class="h-12 flex-col gap-0.5 px-1.5 text-[11px] md:h-10 md:flex-row md:gap-2 md:px-4 md:text-sm" variant="destructive" (click)="handleStopTimer()">
+        <lucide-icon name="StopCircle" [size]="16" />
+        <span>Detener<span class="hidden md:inline"> Reloj</span></span>
+      </button>
+    }
+
+    @if (status === 'running' && allResultsSubmitted && !isViewingHistory && isJudgeView && !recommendedRoundsReached) {
+      <button appButton class="h-12 flex-col gap-0.5 px-1.5 text-[11px] md:h-10 md:flex-row md:gap-2 md:px-4 md:text-sm" (click)="generateNextRound()">
+        <lucide-icon name="SkipForward" [size]="16" />
+        <span>Siguiente<span class="hidden md:inline"> Ronda</span></span>
+      </button>
+    }
+
+    @if (status === 'running' || status === 'finished') {
+      <button appButton class="h-12 flex-col gap-0.5 px-1.5 text-[11px] md:h-10 md:flex-row md:gap-2 md:px-4 md:text-sm" variant="destructive" (click)="handleResetTournament()">
+        <lucide-icon name="Trash2" [size]="16" />
+        Reiniciar
+      </button>
+    }
+  </div>
+</footer>

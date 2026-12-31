@@ -18,7 +18,7 @@
     workspace = {
       onCreate = {
         default.openFiles = [
-          "src/app/pages/tournament/tournament.component.ts"
+          "frontend/src/app/pages/tournament/tournament.component.ts"
         ];
       };
     };
@@ -27,6 +27,7 @@
       enable = true;
       previews = {
         web = {
+          cwd = "frontend";
           command = ["npm" "run" "start" "--" "--port" "$PORT" "--host" "0.0.0.0"];
           manager = "web";
         };

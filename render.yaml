@@ -1,0 +1,11 @@
+# Servicio del backend en Render (New > Blueprint). La imagen la publica .github/workflows/deploy.yml,
+# que también avisa a Render de cada versión nueva.
+services:
+  - type: web
+    name: fortaleza-tcg-api
+    runtime: image
+    image:
+      url: ghcr.io/aquenrique/fortaleza-tcg-api:latest
+    plan: free
+    region: ohio
+    healthCheckPath: /health
