@@ -1,6 +1,6 @@
 # YGO Tournament Manager
 
-Gestor de torneos suizos de Yu-Gi-Oh!: registro de jugadores, emparejamientos automáticos o manuales, carga de resultados, tabla de clasificaciones con desempates (OTP, GW%, OGW%), vista de juez para administrar rondas, reloj de ronda con notificaciones, consulta de la lista de puntos de Genesys, y dos utilidades independientes (contador de life points y "Angelechy").
+Gestor de torneos suizos de Yu-Gi-Oh!: registro de jugadores, emparejamientos automáticos o manuales, carga de resultados, tabla de clasificaciones con desempates (OTP, GW%, OGW%), vista de juez para administrar rondas, reloj de ronda con notificaciones, ranking de resultados mensuales, y dos utilidades independientes (contador de life points y "Angelechy").
 
 Frontend en **Angular 19** (standalone components, signals, SSR) y **Tailwind CSS**; backend en **C#** (ASP.NET Core, .NET 10) en `api/`.
 
@@ -45,15 +45,23 @@ dotnet test api   # pruebas del backend, sin red
 
 Los comandos `npm` de abajo se ejecutan desde `frontend/`.
 
-## Lista de cartas de Genesys
+## Resultados mensuales
+
+Cualquiera ve el ranking; para anotar puntos hay que iniciar sesión. Cada mes aparece solo al anotar sus primeros
+puntos. Hasta el primer cambio guardado se muestra `api/FortalezaTcg.Api/Data/initial-results.json` (diciembre de 2026).
+
+Se guardan en el nodo `resultados` de Firebase, que las reglas mantienen **cerrado**: si se abriera, cualquiera podría
+cambiarlos sin pasar por el login. El backend entra con el secreto de la base de datos, en la variable de entorno
+`Firebase__Secret` (consola de Firebase → Configuración del proyecto → Cuentas de servicio → Secretos de la base de
+datos). Sin él, la vista responde "El servicio no está disponible". Nunca lo subas a git.
+
+Los usuarios están en `Auth:Users` de `appsettings.json`, con la contraseña cifrada. Para cambiar una:
 
 ```bash
-npm run data:genesys   # regenera api/FortalezaTcg.Api/Data/genesys-cards.json
+dotnet run --project api/FortalezaTcg.Api -- hash-password "nueva contraseña"
 ```
 
-Descarga de la API de YGOPRODeck las cartas que cuestan puntos en Genesys (unas 750) y las
-normaliza a los campos que usa la vista. Hay que volver a correrlo cuando Konami actualice
-la lista de puntos y volver a desplegar el backend; el JSON guarda la fecha de generación y la vista la muestra al pie.
+y pega el resultado ahí o, mejor, en la variable de entorno `Auth__Users__Admin` de Render, que manda sobre el archivo.
 
 ## Build de producción
 
@@ -88,16 +96,13 @@ Si el frontend se publica en otro dominio, agrégalo a `Cors:Origins` en `appset
 ## Estructura
 
 - `api/FortalezaTcg.Api/` — backend:
-  - `Domain/` — reglas puras: emparejamiento suizo, clasificaciones, cambios del torneo, búsqueda Genesys y juegos de Dinámicas.
+  - `Domain/` — reglas puras: emparejamiento suizo, clasificaciones, cambios del torneo y juegos de Dinámicas.
   - `Services/` — estado y orquestación; `Infrastructure/` — Firebase, YGOPRODeck y eventos en vivo; `Endpoints/` — rutas HTTP.
 
 - `frontend/src/app/core/` — modelos, cliente de la API y servicios (`TournamentService`, `ClockService`, etc.), independientes de la UI.
 - `frontend/src/app/ui/` — librería de componentes/directivas de UI reutilizables (botón, card, diálogos, tabs, tabla, etc.).
 - `frontend/src/app/features/tournament/` — componentes propios del torneo (registro, emparejamientos, tabla de posiciones, controles).
-- `frontend/src/app/pages/` — las 5 páginas enrutadas: torneo (`/`), juez (`/judge`), lista Genesys (`/genesys-list`), life points (`/life-points`) y Angelechy (`/angelechy`).
+- `frontend/src/app/pages/` — las páginas enrutadas: torneo (`/`), juez (`/judge`), resultados mensuales (`/resultados`, y `/resultados/editar` con usuario), life points (`/life-points`), Angelechy (`/angelechy`) y Dinámicas (`/dinamicas`).
 - `frontend/src/app/layout/` — cabecera, menú de navegación y reloj de ronda, compartidos por toda la app.
 
 La persistencia del torneo y del reloj de ronda la hace el backend contra Firebase Realtime Database (nodos `torneo` y `reloj`, vía REST), y avisa de cada cambio a todos los dispositivos por `/api/events` (server-sent events); los contadores de life points/Angelechy usan `localStorage`.
-
-La lista de Genesys es un dataset estático que el backend carga al arrancar; el filtrado, ordenamiento y
-agrupado viven en `api/FortalezaTcg.Api/Domain/Genesys.cs`.

@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using FortalezaTcg.Api.Domain;
 using FortalezaTcg.Api.Infrastructure;
+using FortalezaTcg.Api.Services;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -19,7 +20,9 @@ public sealed class ApiTests : IDisposable
 
     public ApiTests()
     {
-        factory = new WebApplicationFactory<Program>().WithWebHostBuilder(host => host.ConfigureTestServices(services =>
+        factory = new WebApplicationFactory<Program>().WithWebHostBuilder(host => host
+            .UseSetting("Auth:Users:Tester", AuthService.HashPassword("secreta"))
+            .ConfigureTestServices(services =>
         {
             services.AddSingleton<IJsonStore>(store);
             services.AddSingleton<ICardCatalog, FakeCatalog>();
@@ -132,14 +135,75 @@ public sealed class ApiTests : IDisposable
         }
     }
 
-    [Fact]
-    public async Task Amigo_secreto_accepts_codes_however_they_are_typed()
+    private Task<HttpResponseMessage> SetPointsAsync(string? token, string date, string name, decimal? points) =>
+        SetPointsAsync(token, date, new PointsInput(name, points));
+
+    private async Task<HttpResponseMessage> SetPointsAsync(string? token, string date, params PointsInput[] entries)
     {
-        await store.PutAsync("amigo-secreto/codigos/ABCD2345", new { persona = "ANA", destinatario = "LUIS" });
-        var ok = await client.PostAsJsonAsync("/api/amigo-secreto/revelar", new { code = " abcd-2345 " });
-        Assert.Contains("LUIS", await ok.Content.ReadAsStringAsync());
-        var unknown = await client.PostAsJsonAsync("/api/amigo-secreto/revelar", new { code = "ZZZZZZZZ" });
-        Assert.Equal(HttpStatusCode.BadRequest, unknown.StatusCode);
+        using var request = new HttpRequestMessage(HttpMethod.Put, "/api/results") { Content = JsonContent.Create(new { date, entries }) };
+        if (token is not null) request.Headers.Authorization = new("Bearer", token);
+        return await client.SendAsync(request);
+    }
+
+    private async Task<string> LoginAsync()
+    {
+        var response = await client.PostAsJsonAsync("/api/login", new { user = "tester", password = "secreta" });
+        return (await response.Content.ReadFromJsonAsync<Session>(Json.Options))!.Token;
+    }
+
+    [Fact]
+    public async Task Results_are_public_but_only_users_change_them()
+    {
+        var december = (await client.GetFromJsonAsync<ResultsView>("/api/results", Json.Options))!.Months.Single(m => m.Month == "2026-12");
+        Assert.Equal(["FRANK", "RODRIGO UÑUCO", "PERRUS"], december.Rows.Take(3).Select(r => r.Name));
+        Assert.Equal([20, 1.5m, 1, null, 1.5m], december.Rows[0].Points);
+        Assert.Equal(24, december.Rows[0].Total);
+
+        var token = await LoginAsync();
+        var otherUser = Convert.ToHexString("Admin"u8) + token[token.IndexOf('.')..];
+        foreach (var bad in new[] { null, "x", "a.b.c", token + "0", otherUser })
+            Assert.Equal(HttpStatusCode.Unauthorized, (await SetPointsAsync(bad, "2027-01-02", "Frank", 1)).StatusCode);
+        var wrong = await client.PostAsJsonAsync("/api/login", new { user = "tester", password = "otra" });
+        Assert.Equal(HttpStatusCode.Unauthorized, wrong.StatusCode);
+        Assert.Equal(JsonValueKind.Null, (await store.GetAsync("resultados")).ValueKind);
+
+        var saved = await SetPointsAsync(token, "2027-01-02", " álvaro ", 2.5m);
+        var view = (await saved.Content.ReadFromJsonAsync<ResultsView>(Json.Options))!;
+        Assert.Equal(["2027-01", "2026-12"], view.Months.Select(m => m.Month));
+        Assert.Equal("ALVARO", view.Months[0].Rows.Single().Name);
+        // December is still there once the results come from the store.
+        Assert.Equal(30, (await client.GetFromJsonAsync<ResultsView>("/api/results", Json.Options))!.Months[1].Rows.Count);
+    }
+
+    [Fact]
+    public async Task Several_players_are_saved_together_or_not_at_all()
+    {
+        var token = await LoginAsync();
+        var rejected = await SetPointsAsync(token, "2027-01-02", new PointsInput("Uno", 3), new("Dos", -1));
+        Assert.Equal(HttpStatusCode.BadRequest, rejected.StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await SetPointsAsync(token, "2027-01-02")).StatusCode);
+        Assert.Equal(JsonValueKind.Null, (await store.GetAsync("resultados")).ValueKind);
+
+        var saved = await SetPointsAsync(token, "2027-01-02", new PointsInput("Uno", 3), new("Dos", 4.5m));
+        var month = (await saved.Content.ReadFromJsonAsync<ResultsView>(Json.Options))!.Months[0];
+        Assert.Equal([("DOS", 4.5m), ("UNO", 3m)], month.Rows.Select(r => (r.Name, r.Total)));
+    }
+
+    [Fact]
+    public async Task Points_can_be_replaced_and_removed()
+    {
+        var token = await LoginAsync();
+        await SetPointsAsync(token, "2027-01-02", "Nuevo", 3);
+        await SetPointsAsync(token, "2027-01-02", "NUEVO", 1);
+        var view = (await client.GetFromJsonAsync<ResultsView>("/api/results", Json.Options))!;
+        Assert.Equal(1, view.Months[0].Rows.Single().Total);
+        Assert.Equal(HttpStatusCode.BadRequest, (await SetPointsAsync(token, "2027-01-03", "Nuevo", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await SetPointsAsync(token, "2027-01-02", "Nuevo", -1)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await SetPointsAsync(token, "2027-01-02", "  ", 1)).StatusCode);
+        // The last points of a player take the player, and the then empty month, with them.
+        Assert.Equal(HttpStatusCode.OK, (await SetPointsAsync(token, "2027-01-02", "Nuevo", null)).StatusCode);
+        view = (await client.GetFromJsonAsync<ResultsView>("/api/results", Json.Options))!;
+        Assert.Equal("2026-12", view.Months.Single().Month);
     }
 
     private async Task<JsonElement> DrawAsync(string game, string pool, string? exclude = null, string session = "s")

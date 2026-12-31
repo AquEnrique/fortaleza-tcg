@@ -2,6 +2,13 @@ using FortalezaTcg.Api.Endpoints;
 using FortalezaTcg.Api.Infrastructure;
 using FortalezaTcg.Api.Services;
 
+// `dotnet run -- hash-password <password>` prints the value for Auth:Users.
+if (args is ["hash-password", var password])
+{
+    Console.WriteLine(AuthService.HashPassword(password));
+    return;
+}
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Most hosting platforms say which port to listen on through PORT.
@@ -32,21 +39,23 @@ HttpClient CreateHttpClient(string baseUrl)
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<IJsonStore>(_ => builder.Configuration["Firebase:BaseUrl"] is { Length: > 0 } url
-    ? new FirebaseStore(CreateHttpClient(url))
+    ? new FirebaseStore(CreateHttpClient(url), builder.Configuration["Firebase:Secret"])
     : new InMemoryStore());
 builder.Services.AddSingleton<ICardCatalog>(_ => new YgoProDeckClient(CreateHttpClient("https://db.ygoprodeck.com/api/v7")));
 builder.Services.AddSingleton<EventHub>();
 builder.Services.AddSingleton<TournamentService>();
 builder.Services.AddSingleton<ClockService>();
-builder.Services.AddSingleton<GenesysService>();
 builder.Services.AddSingleton<DinamicasService>();
-builder.Services.AddSingleton<AmigoSecretoService>();
+builder.Services.AddSingleton<AuthService>();
+builder.Services.AddSingleton<ResultsService>();
+builder.Services.AddLoginLimit();
 
 var app = builder.Build();
 
 app.UseCors();
 app.UseResponseCompression();
 app.UseJsonErrors();
+app.UseRateLimiter();
 
 // The deploy pipeline waits for its own version to show up here.
 app.MapGet("/health", () => Environment.GetEnvironmentVariable("APP_VERSION") ?? "dev").ExcludeFromDescription();
@@ -57,8 +66,7 @@ var api = app.MapGroup("/api").WithMetadata(
 api.MapEvents();
 api.MapTournament();
 api.MapClock();
-api.MapGenesys();
 api.MapDinamicas();
-api.MapAmigoSecreto();
+api.MapResults();
 
 app.Run();

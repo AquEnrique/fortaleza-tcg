@@ -11,13 +11,16 @@ public interface IJsonStore
 }
 
 /// <summary>Firebase Realtime Database over REST.</summary>
-public sealed class FirebaseStore(HttpClient http) : IJsonStore
+/// <param name="secret">Database secret: gives access to what the database's rules close to everyone else.</param>
+public sealed class FirebaseStore(HttpClient http, string? secret) : IJsonStore
 {
-    public async Task<JsonElement> GetAsync(string path) => await http.GetFromJsonAsync<JsonElement>($"{path}.json");
+    private readonly string suffix = string.IsNullOrEmpty(secret) ? ".json" : $".json?auth={Uri.EscapeDataString(secret)}";
+
+    public async Task<JsonElement> GetAsync(string path) => await http.GetFromJsonAsync<JsonElement>(path + suffix);
 
     public async Task PutAsync(string path, object value)
     {
-        using var response = await http.PutAsJsonAsync($"{path}.json", value, Json.Options);
+        using var response = await http.PutAsJsonAsync(path + suffix, value, Json.Options);
         response.EnsureSuccessStatusCode();
     }
 }
