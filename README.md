@@ -75,7 +75,7 @@ Genera `frontend/dist/angular-app/browser` (sitio estático prerenderizado, una 
 
 Cada push a `main` ejecuta `.github/workflows/deploy.yml`: pruebas → imagen del backend en GitHub Container
 Registry → Render → espera a que responda la versión nueva → frontend en GitHub Pages. Si algo falla, la web
-publicada no cambia. En los pull requests solo se prueba y se compila.
+publicada no cambia. Los pull requests no lo ejecutan: prueba y compila en local antes de unirlos.
 
 El backend corre en el plan gratuito de Render: 750 horas al mes (alcanza para un servicio) y se duerme tras
 15 minutos sin tráfico, por lo que la primera visita puede tardar cerca de un minuto. Debe haber **una sola
