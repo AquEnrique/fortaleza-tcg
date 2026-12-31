@@ -1,8 +1,9 @@
-<div class="flex h-screen">
-  <app-nav-menu />
-  <div class="flex min-w-0 flex-1 flex-col">
-    <app-header />
-    <router-outlet />
+<app-nav-menu />
+<!-- Only the content scrolls: the header (and the round clock in it) always stays in view. -->
+<div class="flex h-dvh flex-col">
+  <app-header />
+  <div #content class="relative flex min-h-0 flex-1 flex-col overflow-y-auto">
+    <router-outlet (activate)="content.scrollTop = 0" />
   </div>
 </div>
 <app-toaster />

@@ -1,5 +1,6 @@
-import { Directive, HostBinding, Input } from '@angular/core';
+import { Directive, HostAttributeToken, HostBinding, Input, inject } from '@angular/core';
 import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from '../../core/lib/utils';
 
 // Shared variant recipe (ported from the previous shadcn/Radix button). Any UI
 // primitive with variants/sizes in this app follows the same cva + directive pattern.
@@ -39,7 +40,10 @@ export class ButtonDirective {
   @Input() variant: ButtonVariant = 'default';
   @Input() size: ButtonSize = 'default';
 
+  // The element's own classes: a variant class that conflicts with one of them is dropped.
+  private readonly ownClass = inject(new HostAttributeToken('class'), { optional: true });
+
   @HostBinding('class') get hostClass(): string {
-    return buttonVariants({ variant: this.variant, size: this.size });
+    return cn(buttonVariants({ variant: this.variant, size: this.size }), this.ownClass);
   }
 }

@@ -47,6 +47,9 @@ module.exports = {
           DEFAULT: 'hsl(var(--warning))',
           foreground: 'hsl(var(--warning-foreground))',
         },
+        // Text versions of destructive/success: those are backgrounds, too dark to read as text here.
+        danger: 'hsl(var(--danger))',
+        positive: 'hsl(var(--positive))',
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',

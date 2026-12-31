@@ -74,16 +74,16 @@ export class StandingsTableComponent {
   simpleCellClass(result: RoundResult): string {
     if (!result) return 'text-muted-foreground';
     if (result.isBye) return 'text-warning';
-    if (result.wins === 2) return 'text-success';
-    if (result.losses === 2) return 'text-destructive';
+    if (result.wins === 2) return 'text-positive';
+    if (result.losses === 2) return 'text-danger';
     return 'text-muted-foreground';
   }
 
   resultTextClass(result: RoundResult): string {
     if (!result) return '';
     if (result.isBye) return 'text-warning';
-    if (result.wins > result.losses) return 'text-success';
-    if (result.losses > result.wins) return 'text-destructive';
+    if (result.wins > result.losses) return 'text-positive';
+    if (result.losses > result.wins) return 'text-danger';
     return '';
   }
 

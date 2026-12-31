@@ -7,8 +7,8 @@
     @if (flash(); as f) {
       <span
         class="pointer-events-none absolute -top-1 animate-in fade-in slide-in-from-bottom-2 text-lg font-bold duration-300 sm:text-2xl"
-        [class.text-success]="f.text.startsWith('+')"
-        [class.text-destructive]="!f.text.startsWith('+')"
+        [class.text-positive]="f.text.startsWith('+')"
+        [class.text-danger]="!f.text.startsWith('+')"
       >
         {{ f.text }}
       </span>
@@ -27,10 +27,11 @@
     <button
       type="button"
       (pointerdown)="startHold(-step)"
+      (click)="$event.detail === 0 && handleAdjust(-step)"
       (pointerup)="stopHold()"
       (pointerleave)="stopHold()"
       (pointercancel)="stopHold()"
-      class="flex h-16 items-center justify-center gap-2 rounded-lg bg-destructive/15 text-destructive transition-colors active:bg-destructive/25 sm:h-20 [@media(orientation:landscape)]:h-14"
+      class="flex h-16 items-center justify-center gap-2 rounded-lg bg-destructive/15 text-danger transition-colors active:bg-destructive/25 sm:h-20 [@media(orientation:landscape)]:h-14"
       [attr.aria-label]="'Restar ' + step + ' a ' + label"
     >
       <lucide-icon name="Minus" [size]="24" />
@@ -39,10 +40,11 @@
     <button
       type="button"
       (pointerdown)="startHold(step)"
+      (click)="$event.detail === 0 && handleAdjust(step)"
       (pointerup)="stopHold()"
       (pointerleave)="stopHold()"
       (pointercancel)="stopHold()"
-      class="flex h-16 items-center justify-center gap-2 rounded-lg bg-success/15 text-success transition-colors active:bg-success/25 sm:h-20 [@media(orientation:landscape)]:h-14"
+      class="flex h-16 items-center justify-center gap-2 rounded-lg bg-success/15 text-positive transition-colors active:bg-success/25 sm:h-20 [@media(orientation:landscape)]:h-14"
       [attr.aria-label]="'Sumar ' + step + ' a ' + label"
     >
       <lucide-icon name="Plus" [size]="24" />

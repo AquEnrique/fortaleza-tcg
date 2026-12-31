@@ -2,7 +2,7 @@
   <div class="flex flex-wrap items-center justify-between gap-2">
     <div class="flex items-center gap-2">
       <h1 class="text-lg font-semibold sm:text-xl">Puntos de Vida</h1>
-      <a appButton routerLink="/angelechy" variant="ghost" size="sm" class="gap-2">
+      <a appButton routerLink="/angelechy" variant="ghost" size="sm" class="gap-2" aria-label="Angelechy">
         <lucide-icon name="Crown" [size]="16" />
         <span class="hidden sm:inline">Angelechy</span>
       </a>
@@ -13,14 +13,15 @@
           <button
             type="button"
             (click)="setStep(option)"
-            class="rounded-full px-3 py-1 text-xs font-semibold transition-colors sm:text-sm"
+            class="relative min-h-9 rounded-full px-3 py-1 text-xs before:absolute before:-inset-y-1 before:inset-x-0 font-semibold transition-colors sm:text-sm"
+            [attr.aria-pressed]="step() === option"
             [class]="step() === option ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'"
           >
             {{ option }}
           </button>
         }
       </div>
-      <button appButton variant="outline" size="sm" class="gap-2" (click)="confirmReset()">
+      <button appButton variant="outline" size="sm" class="gap-2" aria-label="Reiniciar puntos de vida" (click)="confirmReset()">
         <lucide-icon name="RotateCcw" [size]="16" />
         <span class="hidden sm:inline">Reiniciar</span>
       </button>

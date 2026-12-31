@@ -21,7 +21,7 @@
             <p
               class="font-score text-3xl font-bold sm:text-4xl"
               [class.text-primary]="isRight && correct()"
-              [class.text-destructive]="isRight && correct() === false"
+              [class.text-danger]="isRight && correct() === false"
             >
               {{ card.atk }}
             </p>
@@ -50,7 +50,7 @@
           ¡Correcto! Continuar
         </button>
       } @else {
-        <p class="mb-2 text-center font-semibold text-destructive">¡Fallaste! Racha final: {{ streak() }}</p>
+        <p class="mb-2 text-center font-semibold text-danger">¡Fallaste! Racha final: {{ streak() }}</p>
         <button appButton size="lg" variant="outline" class="w-full" (click)="restart()">
           <lucide-icon name="RotateCcw" [size]="18" />
           Volver a empezar

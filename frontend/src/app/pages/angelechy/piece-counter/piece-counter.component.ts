@@ -26,7 +26,8 @@ export class PieceCounterComponent {
     this.flashTimeout = setTimeout(() => this.flash.set(null), 900);
   }
 
-  private handleAdjust(delta: number): void {
+  // Also called by clicks without a pointer (keyboard, screen readers): pointer presses go through startHold.
+  protected handleAdjust(delta: number): void {
     this.adjust.emit(delta);
     this.showFlash(delta);
   }

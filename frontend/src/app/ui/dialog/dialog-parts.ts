@@ -12,7 +12,7 @@ export class DialogHeaderDirective {
 
 @Directive({ selector: '[appDialogFooter]', standalone: true })
 export class DialogFooterDirective {
-  @HostBinding('class') readonly hostClass = 'flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2';
+  @HostBinding('class') readonly hostClass = 'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end';
 }
 
 @Directive({ selector: '[appDialogTitle]', standalone: true })
@@ -22,7 +22,7 @@ export class DialogTitleDirective {
 
 @Directive({ selector: '[appDialogDescription]', standalone: true })
 export class DialogDescriptionDirective {
-  @HostBinding('class') readonly hostClass = 'text-sm text-muted-foreground';
+  @HostBinding('class') readonly hostClass = 'whitespace-pre-line text-sm text-muted-foreground';
 }
 
 @Component({
@@ -32,10 +32,10 @@ export class DialogDescriptionDirective {
   template: `
     <button
       type="button"
-      class="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+      class="absolute -right-2 -top-2 z-10 flex h-11 w-11 items-center justify-center rounded-md opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       (click)="close()"
     >
-      <lucide-icon name="X" [size]="16" />
+      <lucide-icon name="X" [size]="20" />
       <span class="sr-only">Cerrar</span>
     </button>
   `,

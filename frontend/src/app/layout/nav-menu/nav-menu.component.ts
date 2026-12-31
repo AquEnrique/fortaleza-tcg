@@ -1,8 +1,7 @@
-import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { LucideIcons } from '../../core/icons';
 import { TournamentService } from '../../core/services/tournament.service';
-import { BreakpointService } from '../../core/services/breakpoint.service';
 
 interface NavItem {
   href: string;
@@ -30,6 +29,7 @@ const NAV_ITEMS: NavItem[] = [
   selector: 'app-nav-menu',
   standalone: true,
   imports: [RouterLink, RouterLinkActive, LucideIcons],
+  host: { '(document:keydown.escape)': 'close()' },
   template: `
     <div class="pointer-events-none fixed inset-0 z-40">
       @if (open()) {
@@ -37,9 +37,10 @@ const NAV_ITEMS: NavItem[] = [
       }
 
       <aside
-        class="pointer-events-auto absolute inset-y-0 left-0 flex h-full w-64 flex-col border-r bg-background shadow-lg transition-transform duration-300 ease-in-out"
+        class="pointer-events-auto absolute inset-y-0 left-0 flex h-full w-64 flex-col overflow-y-auto border-r pt-[env(safe-area-inset-top)] bg-background shadow-lg transition-transform duration-300 ease-in-out"
         [class.translate-x-0]="open()"
         [class.-translate-x-full]="!open()"
+        [attr.inert]="open() ? null : ''"
       >
         <div class="border-b p-4">
           <h2 class="text-lg font-semibold text-foreground">Menú</h2>
@@ -51,7 +52,7 @@ const NAV_ITEMS: NavItem[] = [
               routerLinkActive="bg-primary text-primary-foreground"
               [routerLinkActiveOptions]="{ exact: item.href === '/' }"
               (click)="onNavigate()"
-              class="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+              class="flex items-center gap-3 rounded-md px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
             >
               <lucide-icon [name]="item.icon" [size]="20" class="shrink-0" />
               {{ item.label }}
@@ -62,38 +63,27 @@ const NAV_ITEMS: NavItem[] = [
 
       <button
         type="button"
-        class="pointer-events-auto absolute top-4 flex h-10 w-6 items-center justify-center rounded-r-md border border-l-0 bg-background shadow-md transition-[left] duration-300 ease-in-out hover:bg-accent"
+        class="pointer-events-auto absolute top-[calc(0.375rem+env(safe-area-inset-top))] flex h-11 w-11 items-center justify-center rounded-md transition-[left] duration-300 ease-in-out hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         [class.left-64]="open()"
-        [class.left-0]="!open()"
+        [class.left-1]="!open()"
+        [attr.aria-expanded]="open()"
         [attr.aria-label]="open() ? 'Cerrar menú' : 'Abrir menú'"
         (click)="toggle()"
       >
-        <lucide-icon [name]="open() ? 'ChevronsLeft' : 'ChevronsRight'" [size]="16" />
+        <lucide-icon [name]="open() ? 'X' : 'Menu'" [size]="22" />
       </button>
     </div>
   `,
 })
 export class NavMenuComponent {
   private readonly tournament = inject(TournamentService);
-  private readonly breakpoint = inject(BreakpointService);
 
-  // Starts closed on both server and first client paint so hydration never has to
-  // reconcile a mismatched open/backdrop state (the server can't know the real
-  // viewport). Desktop auto-open happens right after, once we're in the browser.
   protected readonly open = signal(false);
 
   protected readonly items = computed<NavItem[]>(() => {
     const isRunning = this.tournament.tournament()?.status === 'running';
     return NAV_ITEMS.filter((item) => !item.requiresRunning || isRunning);
   });
-
-  constructor() {
-    afterNextRender(() => {
-      if (!this.breakpoint.isMobile()) {
-        this.open.set(true);
-      }
-    });
-  }
 
   toggle(): void {
     this.open.update((value) => !value);

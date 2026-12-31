@@ -29,6 +29,8 @@
     --destructive-foreground: 45 20% 96%;
     --success: 140 30% 42%;
     --success-foreground: 45 20% 96%;
+    --danger: 5 80% 70%;
+    --positive: 140 40% 60%;
     --warning: 28 65% 52%;
     --warning-foreground: 28 40% 10%;
     --border: 190 10% 22%;
@@ -57,10 +59,18 @@
      flex-fill-height / grid-item chain those layouts rely on. UI primitives
      that intentionally keep their own box (app-table, app-tabs-*,
      app-accordion-*, etc.) are deliberately not in this list. */
+  app-header,
   app-tournament,
   app-judge,
   app-life-points,
   app-angelechy,
+  app-amigo-seteado,
+  app-dinamicas,
+  app-ronda-cronometrada,
+  app-quien-es,
+  app-zoom,
+  app-adivina-efecto,
+  app-mas-o-menos,
   app-genesys-list,
   app-genesys-filters,
   app-genesys-card-tile,
@@ -74,7 +84,6 @@
   app-score-selector,
   app-player-panel,
   app-piece-counter,
-  app-confirm-dialog,
   app-nav-menu,
   app-nav-menu-sheet {
     display: contents;
@@ -92,6 +101,11 @@
     flex-direction: column;
     gap: 0.75rem;
     min-height: 0;
+  }
+
+  app-confirm-dialog {
+    display: grid;
+    gap: 1rem;
   }
 
   /* Same reasoning as app-lp-keypad-dialog above: this one also carries its own
@@ -126,7 +140,7 @@
      is fragile since Angular's build can inject CDK's overlay CSS more than
      once, and whichever copy lands last in the bundle would otherwise win. */
   .cdk-overlay-pane.app-dialog-panel {
-    @apply grid w-full max-w-lg gap-4 border bg-background p-6 shadow-lg sm:rounded-lg;
+    @apply grid max-h-[90dvh] w-[92vw] max-w-lg gap-4 overflow-y-auto rounded-lg border bg-background p-6 shadow-lg;
   }
 
   /* Base panel for the slide-in Sheet; side placement + transform state
@@ -147,6 +161,20 @@
      pushes the footer off-screen. */
   .cdk-overlay-pane.app-genesys-card-panel {
     @apply flex max-h-[90dvh] w-[94vw] max-w-2xl flex-col overflow-y-auto rounded-2xl border bg-background p-4 shadow-lg sm:p-6;
+  }
+}
+
+@layer components {
+  /* Fingers need about 44px. Utilities still win, for the few controls that opt out. */
+  @media (pointer: coarse) {
+    [appButton] {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+    [appInput],
+    [appSelect] {
+      min-height: 2.75rem;
+    }
   }
 }
 

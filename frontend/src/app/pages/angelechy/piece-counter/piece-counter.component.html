@@ -16,10 +16,11 @@
   <button
     type="button"
     (pointerdown)="startHold(1)"
+    (click)="$event.detail === 0 && handleAdjust(1)"
     (pointerup)="stopHold()"
     (pointerleave)="stopHold()"
     (pointercancel)="stopHold()"
-    class="flex h-14 w-full items-center justify-center rounded-lg bg-success/15 text-success transition-colors active:bg-success/25 sm:h-16 [@media(orientation:landscape)]:h-12"
+    class="flex h-14 w-full items-center justify-center rounded-lg bg-success/15 text-positive transition-colors active:bg-success/25 sm:h-16 [@media(orientation:landscape)]:h-12"
     [attr.aria-label]="'Sumar 1 a ' + label"
   >
     <lucide-icon name="Plus" [size]="28" />
@@ -29,8 +30,8 @@
     @if (flash(); as f) {
       <span
         class="pointer-events-none absolute -top-1 animate-in fade-in slide-in-from-bottom-2 text-base font-bold duration-300 sm:text-xl"
-        [class.text-success]="f.text.startsWith('+')"
-        [class.text-destructive]="!f.text.startsWith('+')"
+        [class.text-positive]="f.text.startsWith('+')"
+        [class.text-danger]="!f.text.startsWith('+')"
       >
         {{ f.text }}
       </span>
@@ -42,10 +43,11 @@
   <button
     type="button"
     (pointerdown)="startHold(-1)"
+    (click)="$event.detail === 0 && handleAdjust(-1)"
     (pointerup)="stopHold()"
     (pointerleave)="stopHold()"
     (pointercancel)="stopHold()"
-    class="flex h-14 w-full items-center justify-center rounded-lg bg-destructive/15 text-destructive transition-colors active:bg-destructive/25 sm:h-16 [@media(orientation:landscape)]:h-12"
+    class="flex h-14 w-full items-center justify-center rounded-lg bg-destructive/15 text-danger transition-colors active:bg-destructive/25 sm:h-16 [@media(orientation:landscape)]:h-12"
     [attr.aria-label]="'Restar 1 a ' + label"
   >
     <lucide-icon name="Minus" [size]="28" />

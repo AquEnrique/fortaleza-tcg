@@ -7,7 +7,7 @@
     <div class="flex w-full max-w-xl flex-col items-center gap-2">
       <span
         class="font-score text-6xl font-bold tabular-nums sm:text-7xl"
-        [class.text-destructive]="timer.remaining() <= 10"
+        [class.text-danger]="timer.remaining() <= 10"
         [class.animate-pulse]="timer.running() && timer.remaining() <= 10"
         >{{ timer.label() }}</span
       >
@@ -20,7 +20,7 @@
         ></div>
       </div>
       @if (timer.remaining() === 0) {
-        <p class="font-semibold text-destructive">¡Tiempo!</p>
+        <p class="font-semibold text-danger">¡Tiempo!</p>
       }
       <div class="flex gap-2">
         <button appButton (click)="timer.toggle()">

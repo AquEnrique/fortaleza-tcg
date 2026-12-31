@@ -16,7 +16,6 @@ import type { DisplayPairing, StandingsPlayer } from '../../../core/models/types
 export class TournamentControlsComponent {
   @Input({ required: true }) status!: 'registration' | 'running' | 'finished';
   @Input({ required: true }) playerCount!: number;
-  @Input() isMobile = false;
   @Input() allResultsSubmitted = false;
   @Input() isViewingHistory = false;
   @Input() currentRound?: number;
@@ -59,7 +58,7 @@ export class TournamentControlsComponent {
   async handleResetTournament(): Promise<void> {
     const confirmed = await this.confirmDialog.confirm({
       title: '¿Estás seguro?',
-      description: 'Esto eliminará todos los jugadores, rondas y clasificaciones. Esta acción no se puede deshacer.',
+      description: 'Se borrarán todas las rondas, los resultados y el reloj. Los jugadores registrados se conservan. Esta acción no se puede deshacer.',
       confirmLabel: 'Reiniciar',
       variant: 'destructive',
     });

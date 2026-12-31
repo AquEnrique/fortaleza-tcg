@@ -18,9 +18,9 @@
     <app-table>
       <thead appTableHeader>
         <tr appTableRow>
-          <th appTableHead class="w-[50px] p-2 md:p-4">Rank</th>
-          <th appTableHead class="p-2 md:p-4">Name</th>
-          <th appTableHead class="p-2 md:p-4">Points</th>
+          <th appTableHead class="w-[50px] p-2 md:p-4">Puesto</th>
+          <th appTableHead class="p-2 md:p-4">Nombre</th>
+          <th appTableHead class="p-2 md:p-4">Puntos</th>
           @for (roundNum of rounds(); track roundNum) {
             <th appTableHead class="p-1 text-center md:p-4">R{{ roundNum }}</th>
           }
@@ -56,11 +56,11 @@
           </div>
         </app-accordion-trigger>
         <app-accordion-content>
-          <div class="space-y-3 px-2">
+          <div class="px-2">
             <div class="flex items-center justify-between text-sm">
               <div class="flex items-center gap-1 font-medium">
                 Puntos de Oponente
-                <button appButton variant="ghost" size="icon" class="h-5 w-5" (click)="showColumnInfo('OTP')">
+                <button appButton variant="ghost" size="icon" class="h-8 w-8" aria-label="Qué es OTP" (click)="showColumnInfo('OTP')">
                   <lucide-icon name="Info" [size]="12" />
                 </button>
               </div>
@@ -69,7 +69,7 @@
             <div class="flex items-center justify-between text-sm">
               <div class="flex items-center gap-1 font-medium">
                 GW%
-                <button appButton variant="ghost" size="icon" class="h-5 w-5" (click)="showColumnInfo('GWP')">
+                <button appButton variant="ghost" size="icon" class="h-8 w-8" aria-label="Qué es GW%" (click)="showColumnInfo('GWP')">
                   <lucide-icon name="Info" [size]="12" />
                 </button>
               </div>
@@ -78,7 +78,7 @@
             <div class="flex items-center justify-between text-sm">
               <div class="flex items-center gap-1 font-medium">
                 OGW%
-                <button appButton variant="ghost" size="icon" class="h-5 w-5" (click)="showColumnInfo('OGW')">
+                <button appButton variant="ghost" size="icon" class="h-8 w-8" aria-label="Qué es OGW%" (click)="showColumnInfo('OGW')">
                   <lucide-icon name="Info" [size]="12" />
                 </button>
               </div>
@@ -118,13 +118,13 @@
     <app-table>
       <thead appTableHeader>
         <tr appTableRow class="hover:bg-transparent">
-          <th appTableHead class="sticky left-0 z-20 w-[60px] bg-card">Rank</th>
-          <th appTableHead class="sticky left-[60px] z-20 min-w-[200px] bg-card">Nombre</th>
+          <th appTableHead class="sticky left-0 z-20 w-[80px] min-w-[80px] bg-card">Puesto</th>
+          <th appTableHead class="sticky left-[80px] z-20 min-w-[200px] bg-card">Nombre</th>
           <th appTableHead>Puntos</th>
           <th appTableHead>
             <div class="flex items-center gap-1">
               OTP
-              <button appButton variant="ghost" size="icon" class="h-5 w-5" (click)="showColumnInfo('OTP')">
+              <button appButton variant="ghost" size="icon" class="h-8 w-8" aria-label="Qué es OTP" (click)="showColumnInfo('OTP')">
                 <lucide-icon name="Info" [size]="12" />
               </button>
             </div>
@@ -132,7 +132,7 @@
           <th appTableHead>
             <div class="flex items-center gap-1">
               GW%
-              <button appButton variant="ghost" size="icon" class="h-5 w-5" (click)="showColumnInfo('GWP')">
+              <button appButton variant="ghost" size="icon" class="h-8 w-8" aria-label="Qué es GW%" (click)="showColumnInfo('GWP')">
                 <lucide-icon name="Info" [size]="12" />
               </button>
             </div>
@@ -140,7 +140,7 @@
           <th appTableHead>
             <div class="flex items-center gap-1">
               OGW%
-              <button appButton variant="ghost" size="icon" class="h-5 w-5" (click)="showColumnInfo('OGW')">
+              <button appButton variant="ghost" size="icon" class="h-8 w-8" aria-label="Qué es OGW%" (click)="showColumnInfo('OGW')">
                 <lucide-icon name="Info" [size]="12" />
               </button>
             </div>
@@ -154,7 +154,7 @@
         @for (player of players; track player.playerId; let i = $index) {
           <tr appTableRow>
             <td appTableCell class="sticky left-0 z-10 bg-card font-medium">{{ i + 1 }}</td>
-            <td appTableCell class="sticky left-[60px] z-10 bg-card font-medium">{{ player.playerName }}</td>
+            <td appTableCell class="sticky left-[80px] z-10 bg-card font-medium">{{ player.playerName }}</td>
             <td appTableCell>{{ player.playerPoints }}</td>
             <td appTableCell>{{ player.opponentTotalPoints }}</td>
             <td appTableCell>{{ (player.gameWinPercentage * 100).toFixed(1) }}%</td>

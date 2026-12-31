@@ -1,4 +1,4 @@
-<main class="flex-grow space-y-4 p-4 pb-24 md:space-y-6 md:p-6">
+<main class="flex flex-grow flex-col gap-4 p-4 md:gap-6 md:p-6">
   <div class="space-y-1">
     <h1 class="text-2xl font-bold tracking-tight md:text-3xl">Lista Genesys</h1>
     <p class="text-sm text-muted-foreground">
@@ -10,7 +10,7 @@
   @switch (cards.state()) {
     @case ('error') {
       <div class="flex flex-col items-center gap-4 rounded-lg border border-destructive/40 bg-destructive/10 p-8 text-center">
-        <lucide-icon name="AlertTriangle" [size]="32" class="text-destructive" />
+        <lucide-icon name="AlertTriangle" [size]="32" class="text-danger" />
         <div class="space-y-1">
           <p class="font-semibold">No se pudo cargar la lista de cartas.</p>
           <p class="text-sm text-muted-foreground">Revisa tu conexión e inténtalo de nuevo.</p>
@@ -27,15 +27,14 @@
       <div class="space-y-3 rounded-lg border bg-card p-3 md:p-4">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div class="relative flex-1">
-            <lucide-icon
-              name="Search"
-              [size]="16"
-              class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-            />
+            <!-- On a wrapper: lucide-icon repeats its classes on the inner svg, which would offset it twice. -->
+            <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+              <lucide-icon name="Search" [size]="16" />
+            </span>
             <input
               appInput
               type="search"
-              class="pl-10 pr-9"
+              class="pl-10 pr-11"
               placeholder="Buscar por nombre..."
               aria-label="Buscar cartas"
               autocomplete="off"
@@ -45,7 +44,7 @@
             @if (filters().query) {
               <button
                 type="button"
-                class="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                class="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 (click)="setQuery('')"
               >
                 <lucide-icon name="X" [size]="14" />
@@ -158,7 +157,7 @@
               @if (group.label) {
                 <button
                   type="button"
-                  class="flex w-full items-center gap-2 border-b pb-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  class="flex min-h-11 w-full items-center gap-2 border-b text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   [attr.aria-expanded]="!isGroupCollapsed(group.key)"
                   (click)="toggleGroup(group.key)"
                 >

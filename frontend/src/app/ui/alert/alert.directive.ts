@@ -2,12 +2,12 @@ import { Directive, HostBinding, Input } from '@angular/core';
 import { cva, type VariantProps } from 'class-variance-authority';
 
 export const alertVariants = cva(
-  'relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground',
+  'relative w-full rounded-lg border p-4 [&>lucide-icon~*]:pl-7 [&>lucide-icon]:absolute [&>lucide-icon]:left-4 [&>lucide-icon]:top-4 [&>lucide-icon]:text-foreground',
   {
     variants: {
       variant: {
         default: 'bg-background text-foreground',
-        destructive: 'border-destructive/50 text-destructive [&>svg]:text-destructive',
+        destructive: 'border-destructive/50 text-danger [&>lucide-icon]:text-danger',
       },
     },
     defaultVariants: { variant: 'default' },

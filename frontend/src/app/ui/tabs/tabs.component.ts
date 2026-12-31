@@ -15,7 +15,7 @@ export class TabsComponent {
   template: `<ng-content />`,
   host: {
     role: 'tablist',
-    class: 'inline-flex h-10 items-center justify-center rounded-md bg-muted p-1 text-muted-foreground',
+    class: 'inline-flex min-h-11 items-center justify-center rounded-md bg-muted p-1 text-muted-foreground',
   },
 })
 export class TabsListComponent {}
@@ -23,6 +23,7 @@ export class TabsListComponent {}
 @Component({
   selector: 'app-tabs-trigger',
   standalone: true,
+  host: { class: 'flex min-w-0 self-stretch' },
   template: `
     <button
       type="button"
@@ -31,7 +32,7 @@ export class TabsListComponent {}
       [class.bg-background]="isActive()"
       [class.text-foreground]="isActive()"
       [class.shadow-sm]="isActive()"
-      class="inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+      class="inline-flex w-full items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
       (click)="select()"
     >
       <ng-content />

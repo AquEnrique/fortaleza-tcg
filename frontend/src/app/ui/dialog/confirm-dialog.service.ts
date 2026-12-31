@@ -41,7 +41,7 @@ interface ConfirmDialogData {
     </div>
     <div appDialogFooter>
       @if (data.mode === 'confirm') {
-        <button appButton variant="outline" class="mt-2 sm:mt-0" (click)="dialogRef.close(false)">{{ data.cancelLabel }}</button>
+        <button appButton variant="outline" (click)="dialogRef.close(false)">{{ data.cancelLabel }}</button>
         <button appButton [variant]="data.confirmVariant" (click)="dialogRef.close(true)">{{ data.confirmLabel }}</button>
       } @else {
         <button appButton variant="outline" (click)="dialogRef.close(true)">{{ data.confirmLabel }}</button>

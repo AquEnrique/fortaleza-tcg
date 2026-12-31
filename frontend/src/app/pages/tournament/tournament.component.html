@@ -1,6 +1,6 @@
 @if (tournament.tournament(); as t) {
-  <main class="flex-grow space-y-6 p-4 pb-24 md:space-y-8 md:p-6">
-    <h1 class="text-2xl font-bold tracking-tight md:text-3xl">Tournament Manager</h1>
+  <main class="flex flex-grow flex-col gap-4 p-4 pb-24 md:gap-6 md:p-6">
+    <h1 class="text-2xl font-bold tracking-tight md:text-3xl">Torneo</h1>
 
     @if (t.status === 'registration') {
       <app-player-registration />
@@ -32,11 +32,11 @@
               </button>
             </div>
             <div class="flex items-center gap-2 rounded-full bg-muted p-1">
-              <button appButton [variant]="standingsView() === 'simple' ? 'secondary' : 'ghost'" size="sm" class="gap-2 rounded-full" (click)="standingsView.set('simple')">
+              <button appButton [variant]="standingsView() === 'simple' ? 'secondary' : 'ghost'" size="sm" class="gap-2 rounded-full" [attr.aria-pressed]="standingsView() === 'simple'" (click)="standingsView.set('simple')">
                 <lucide-icon name="List" [size]="16" />
                 Simple
               </button>
-              <button appButton [variant]="standingsView() === 'advanced' ? 'secondary' : 'ghost'" size="sm" class="gap-2 rounded-full" (click)="standingsView.set('advanced')">
+              <button appButton [variant]="standingsView() === 'advanced' ? 'secondary' : 'ghost'" size="sm" class="gap-2 rounded-full" [attr.aria-pressed]="standingsView() === 'advanced'" (click)="standingsView.set('advanced')">
                 <lucide-icon name="BarChart" [size]="16" />
                 Avanzada
               </button>
@@ -49,7 +49,7 @@
   </main>
 
   @if (t.status === 'registration') {
-    <app-tournament-controls [status]="t.status" [playerCount]="t.players.length" [isMobile]="breakpoint.isMobile()" />
+    <app-tournament-controls [status]="t.status" [playerCount]="t.players.length" />
   }
 } @else {
   <p class="flex flex-grow flex-col items-center justify-center gap-3 p-6 text-center text-muted-foreground">

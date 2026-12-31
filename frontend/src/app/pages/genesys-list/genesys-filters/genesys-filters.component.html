@@ -29,7 +29,7 @@
             (input)="setExactPoints($any($event.target).value)"
           />
           @if (exactPointsError()) {
-            <p class="mt-1 text-xs text-destructive">{{ exactPointsError() }}</p>
+            <p class="mt-1 text-xs text-danger">{{ exactPointsError() }}</p>
           }
         </div>
       }

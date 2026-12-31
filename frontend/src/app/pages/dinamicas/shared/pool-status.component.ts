@@ -12,7 +12,7 @@ import { LucideIcons } from '../../../core/icons';
     @if (status() === 'loading') {
       <lucide-icon name="Loader2" [size]="32" class="animate-spin text-muted-foreground" />
     } @else {
-      <p class="text-destructive">No se pudieron cargar las cartas.</p>
+      <p class="text-danger">No se pudieron cargar las cartas.</p>
       <button appButton variant="outline" (click)="retry.emit()">
         <lucide-icon name="RefreshCw" [size]="16" />
         Reintentar
