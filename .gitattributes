@@ -1,0 +1,3 @@
+# El CI comprueba que openapi.json esté al día: debe salir idéntico en Windows y en Linux.
+*.cs text eol=lf
+api/openapi.json text eol=lf

@@ -1,0 +1,2064 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "FortalezaTcg.Api | v1",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/clock": {
+      "get": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClockState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/clock/start": {
+      "post": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClockState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/clock/stop": {
+      "post": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClockState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/genesys": {
+      "get": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenesysInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/genesys/search": {
+      "post": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenesysSearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenesysResults"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dinamicas/draw": {
+      "post": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DrawRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DealtCard"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/amigo-secreto/participantes": {
+      "get": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/amigo-secreto/revelar": {
+      "post": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevealRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assignment"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tournament": {
+      "get": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tournament/players": {
+      "post": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddPlayerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tournament/players/{id}": {
+      "delete": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tournament/start": {
+      "post": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "parameters": [
+          {
+            "name": "version",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tournament/start-manual": {
+      "post": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "parameters": [
+          {
+            "name": "version",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PairingInput"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tournament/reset": {
+      "post": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "parameters": [
+          {
+            "name": "version",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tournament/import": {
+      "post": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "parameters": [
+          {
+            "name": "version",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JsonElement"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tournament/rounds": {
+      "post": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "parameters": [
+          {
+            "name": "version",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tournament/rounds/{number}/results": {
+      "put": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ResultInput"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tournament/rounds/{number}/pairings": {
+      "put": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PairingInput"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tournament/rounds/{number}/rollback": {
+      "post": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TournamentView"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AddPlayerRequest": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ApiError": {
+        "required": [
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Message that can be shown to the user."
+          }
+        }
+      },
+      "Assignment": {
+        "required": [
+          "persona",
+          "destinatario"
+        ],
+        "type": "object",
+        "properties": {
+          "persona": {
+            "type": "string"
+          },
+          "destinatario": {
+            "type": "string"
+          }
+        }
+      },
+      "BanStatus": {
+        "enum": [
+          "Unrestricted",
+          "Semi-Limited",
+          "Limited",
+          "Forbidden",
+          null
+        ]
+      },
+      "CardKind": {
+        "enum": [
+          "monster",
+          "spell",
+          "trap"
+        ]
+      },
+      "ClockState": {
+        "required": [
+          "startTime",
+          "now"
+        ],
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Unix ms when the round started; null while stopped.",
+            "format": "int64"
+          },
+          "now": {
+            "type": "integer",
+            "description": "Server time, so devices with a wrong clock still count down right.",
+            "format": "int64"
+          }
+        }
+      },
+      "Clue": {
+        "required": [
+          "label",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "DealtCard": {
+        "required": [
+          "name",
+          "imageId",
+          "atk",
+          "zones",
+          "text",
+          "clues"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "imageId": {
+            "type": "integer",
+            "description": "One of the card's artworks, picked at random.",
+            "format": "int64"
+          },
+          "atk": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "zones": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Zone"
+            },
+            "description": "Zoom only."
+          },
+          "text": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Adivina el efecto only: the card text with its name blanked out."
+          },
+          "clues": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Clue"
+            },
+            "description": "Adivina el efecto only."
+          }
+        }
+      },
+      "DeckZone": {
+        "enum": [
+          "any",
+          "main",
+          "extra"
+        ]
+      },
+      "DisplayPairing": {
+        "required": [
+          "player1",
+          "player2",
+          "result",
+          "isSubmitted",
+          "isRematch"
+        ],
+        "type": "object",
+        "properties": {
+          "player1": {
+            "$ref": "#/components/schemas/Player"
+          },
+          "player2": {
+            "$ref": "#/components/schemas/Player"
+          },
+          "result": {
+            "$ref": "#/components/schemas/GameScore"
+          },
+          "isSubmitted": {
+            "type": "boolean"
+          },
+          "isRematch": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DrawRequest": {
+        "required": [
+          "session",
+          "game",
+          "pool",
+          "exclude"
+        ],
+        "type": "object",
+        "properties": {
+          "session": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Identifies a browser tab, which never sees a list card twice until all have come out."
+          },
+          "game": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "pool": {
+            "$ref": "#/components/schemas/PoolMode"
+          },
+          "exclude": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of a card that must not come out (the one already on screen)."
+          }
+        }
+      },
+      "GameScore": {
+        "required": [
+          "p1Games",
+          "p2Games"
+        ],
+        "type": "object",
+        "properties": {
+          "p1Games": {
+            "type": "string"
+          },
+          "p2Games": {
+            "type": "string"
+          }
+        }
+      },
+      "GenesysCard": {
+        "required": [
+          "id",
+          "name",
+          "points",
+          "kind",
+          "type",
+          "desc",
+          "monsterClass",
+          "race",
+          "attribute",
+          "level",
+          "atk",
+          "def",
+          "tuner",
+          "extraDeck",
+          "traits",
+          "property",
+          "archetype",
+          "banTcg"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "points": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/CardKind"
+          },
+          "type": {
+            "type": "string",
+            "description": "Printed card type, e.g. \"Xyz Effect Monster\" / \"Quick-Play Spell\"."
+          },
+          "desc": {
+            "type": "string"
+          },
+          "monsterClass": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MonsterClass"
+              }
+            ]
+          },
+          "race": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Monster type: Dragon, Spellcaster... Monsters only, like every field down to Traits."
+          },
+          "attribute": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "level": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Level, or Rank for Xyz monsters.",
+            "format": "int32"
+          },
+          "atk": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "null for the \"?\" printed on a few cards.",
+            "format": "int32"
+          },
+          "def": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "null for the \"?\" printed on a few cards.",
+            "format": "int32"
+          },
+          "tuner": {
+            "type": "boolean"
+          },
+          "extraDeck": {
+            "type": "boolean"
+          },
+          "traits": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Typeline minus the monster type: Effect / Tuner / Spirit / Xyz..."
+          },
+          "property": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Spells/Traps only: Normal, Quick-Play, Continuous, Field, Equip, Ritual, Counter."
+          },
+          "archetype": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "banTcg": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "null when unrestricted.",
+                "$ref": "#/components/schemas/BanStatus"
+              }
+            ]
+          }
+        },
+        "description": "A card of Data/genesys-cards.json (generated by scripts/fetch-genesys-cards.mjs in the frontend)."
+      },
+      "GenesysFacets": {
+        "required": [
+          "races",
+          "attributes",
+          "spellProperties",
+          "trapProperties",
+          "monsterClasses",
+          "maxLevel"
+        ],
+        "type": "object",
+        "properties": {
+          "races": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "spellProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trapProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "monsterClasses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MonsterClass"
+            }
+          },
+          "maxLevel": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "description": "Distinct values present in the data, so the filter panel only offers what exists."
+      },
+      "GenesysFilters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "searchText": {
+            "type": "boolean",
+            "description": "Also match the card's effect text, not just its name."
+          },
+          "kinds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CardKind"
+            }
+          },
+          "monsterClasses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MonsterClass"
+            }
+          },
+          "spellProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trapProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attributes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "races": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tuner": {
+            "$ref": "#/components/schemas/TriState"
+          },
+          "zone": {
+            "$ref": "#/components/schemas/DeckZone"
+          },
+          "banTcg": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BanStatus"
+            }
+          },
+          "pointsMode": {
+            "$ref": "#/components/schemas/PointsMode"
+          },
+          "pointsExact": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "pointsMin": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "pointsMax": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "atkMin": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "atkMax": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "defMin": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "defMax": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "levelMin": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "levelMax": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "sortBy": {
+            "$ref": "#/components/schemas/SortBy"
+          },
+          "groupBy": {
+            "$ref": "#/components/schemas/GroupBy"
+          }
+        },
+        "description": "Lists are an OR within themselves (empty = no restriction); filters are ANDed together.\r\n    Numeric bounds are inclusive, null = open end."
+      },
+      "GenesysGroup": {
+        "required": [
+          "key",
+          "label",
+          "cards"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string",
+            "description": "Empty when not grouping."
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GenesysCard"
+            }
+          }
+        }
+      },
+      "GenesysInfo": {
+        "required": [
+          "generatedAt",
+          "count",
+          "facets"
+        ],
+        "type": "object",
+        "properties": {
+          "generatedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "YYYY-MM-DD the list was pulled, shown so a stale copy is obvious."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "facets": {
+            "$ref": "#/components/schemas/GenesysFacets"
+          }
+        }
+      },
+      "GenesysResults": {
+        "required": [
+          "matchCount",
+          "shownCount",
+          "groups"
+        ],
+        "type": "object",
+        "properties": {
+          "matchCount": {
+            "type": "integer",
+            "description": "Cards matching the filters; Groups only holds the first ShownCount of them.",
+            "format": "int32"
+          },
+          "shownCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GenesysGroup"
+            }
+          }
+        }
+      },
+      "GenesysSearchRequest": {
+        "required": [
+          "filters"
+        ],
+        "type": "object",
+        "properties": {
+          "filters": {
+            "$ref": "#/components/schemas/GenesysFilters"
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int32",
+            "default": 300
+          }
+        }
+      },
+      "GroupBy": {
+        "enum": [
+          "points",
+          "kind",
+          "monsterClass",
+          "attribute",
+          "level",
+          "race",
+          "none"
+        ]
+      },
+      "JsonElement": { },
+      "Match": {
+        "required": [
+          "playerId1",
+          "playerId2",
+          "wonGamesPlayer1",
+          "wonGamesPlayer2"
+        ],
+        "type": "object",
+        "properties": {
+          "playerId1": {
+            "type": "string"
+          },
+          "playerId2": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "null means player 1 has a bye."
+          },
+          "wonGamesPlayer1": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "wonGamesPlayer2": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isSubmitted": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "MonsterClass": {
+        "enum": [
+          "Normal",
+          "Effect",
+          "Ritual",
+          "Fusion",
+          "Synchro",
+          "Xyz"
+        ]
+      },
+      "PairingInput": {
+        "required": [
+          "player1Id",
+          "player2Id"
+        ],
+        "type": "object",
+        "properties": {
+          "player1Id": {
+            "type": "string"
+          },
+          "player2Id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "null for a bye."
+          }
+        }
+      },
+      "Player": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "PointsMode": {
+        "enum": [
+          "any",
+          "exact",
+          "range"
+        ]
+      },
+      "PoolMode": {
+        "enum": [
+          "list",
+          "random"
+        ],
+        "description": "List: the curated Dinámicas list. Random: any card in the game."
+      },
+      "ResultInput": {
+        "required": [
+          "p1Id",
+          "p2Id",
+          "p1Games",
+          "p2Games"
+        ],
+        "type": "object",
+        "properties": {
+          "p1Id": {
+            "type": "string"
+          },
+          "p2Id": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "p1Games": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "p2Games": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "RevealRequest": {
+        "required": [
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "Round": {
+        "required": [
+          "matches",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "matches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Match"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/RoundStatus"
+          }
+        }
+      },
+      "RoundResult": {
+        "required": [
+          "opponentName",
+          "wins",
+          "losses",
+          "isBye"
+        ],
+        "type": "object",
+        "properties": {
+          "opponentName": {
+            "type": "string"
+          },
+          "wins": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "losses": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isBye": {
+            "type": "boolean"
+          }
+        }
+      },
+      "RoundStatus": {
+        "enum": [
+          "started",
+          "finished"
+        ]
+      },
+      "SortBy": {
+        "enum": [
+          "points-desc",
+          "points-asc",
+          "name-asc",
+          "name-desc",
+          "atk-desc",
+          "atk-asc",
+          "def-desc",
+          "level-desc",
+          "level-asc"
+        ]
+      },
+      "StandingsPlayer": {
+        "required": [
+          "playerId",
+          "playerName",
+          "playerPoints",
+          "opponentTotalPoints",
+          "opponentGameWinPercentage",
+          "gameWinPercentage",
+          "roundResults",
+          "opponentIds"
+        ],
+        "type": "object",
+        "properties": {
+          "playerId": {
+            "type": "string"
+          },
+          "playerName": {
+            "type": "string"
+          },
+          "playerPoints": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "opponentTotalPoints": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "opponentGameWinPercentage": {
+            "type": "number",
+            "format": "double"
+          },
+          "gameWinPercentage": {
+            "type": "number",
+            "format": "double"
+          },
+          "roundResults": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RoundResult"
+            }
+          },
+          "opponentIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Tournament": {
+        "required": [
+          "players",
+          "rounds",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "players": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Player"
+            }
+          },
+          "rounds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Round"
+            }
+          },
+          "status": {
+            "$ref": "#/components/schemas/TournamentStatus"
+          },
+          "fechaGuardado": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "UTC timestamp of the last save. Doubles as the version clients send back\r\n    to prove they're acting on the latest state."
+          }
+        }
+      },
+      "TournamentStatus": {
+        "enum": [
+          "registration",
+          "running",
+          "finished"
+        ]
+      },
+      "TournamentView": {
+        "required": [
+          "tournament",
+          "recommendedRounds",
+          "standingsByRound",
+          "pairingsByRound"
+        ],
+        "type": "object",
+        "properties": {
+          "tournament": {
+            "$ref": "#/components/schemas/Tournament"
+          },
+          "recommendedRounds": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "standingsByRound": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/StandingsPlayer"
+              }
+            },
+            "description": "Index n = standings after the first n rounds (0 = before round 1)."
+          },
+          "pairingsByRound": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DisplayPairing"
+              }
+            },
+            "description": "Index n = pairings of round n + 1."
+          }
+        },
+        "description": "Everything the UI shows, for every round, so browsing the history needs no extra requests."
+      },
+      "TriState": {
+        "enum": [
+          "any",
+          "yes",
+          "no"
+        ],
+        "description": "A filter that can be left alone, or require/exclude a trait."
+      },
+      "Zone": {
+        "required": [
+          "scale",
+          "origin"
+        ],
+        "type": "object",
+        "properties": {
+          "scale": {
+            "type": "number",
+            "format": "double"
+          },
+          "origin": {
+            "type": "string",
+            "description": "CSS transform-origin, in % of the art."
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "FortalezaTcg.Api"
+    }
+  ]
+}

@@ -2,24 +2,58 @@
 
 Gestor de torneos suizos de Yu-Gi-Oh!: registro de jugadores, emparejamientos automáticos o manuales, carga de resultados, tabla de clasificaciones con desempates (OTP, GW%, OGW%), vista de juez para administrar rondas, reloj de ronda con notificaciones, consulta de la lista de puntos de Genesys, y dos utilidades independientes (contador de life points y "Angelechy").
 
-Construido con **Angular 19** (standalone components, signals, SSR) y **Tailwind CSS**.
+Frontend en **Angular 19** (standalone components, signals, SSR) y **Tailwind CSS**; backend en **C#** (ASP.NET Core, .NET 10) en `api/`.
 
 ## Desarrollo
 
+Hacen falta los dos procesos, cada uno en su terminal:
+
 ```bash
-npm install
-npm start        # http://localhost:4200
+dotnet run --project api/FortalezaTcg.Api   # http://localhost:5080
 ```
+
+```bash
+cd frontend
+npm install
+npm start                                   # http://localhost:4200
+```
+
+### Local y desplegado
+
+El frontend lee la dirección del backend (`API_URL`) de un archivo `.env` según el comando:
+
+| Archivo | Se usa en | Valor |
+| --- | --- | --- |
+| `frontend/.env.development` | `npm start` | `http://localhost:5080` |
+| `frontend/.env.production` | `npm run build` | dirección pública del backend |
+
+Para cambios personales crea `.env.development.local` o `.env.production.local` (no van a git). Una variable de
+entorno `API_URL` manda sobre todos ellos. El backend distingue los entornos con `appsettings.json` y
+`appsettings.Development.json`; en ambos usa el mismo Firebase, así que **lo que pruebes en local se ve en la web
+publicada**. Para trabajar en memoria, descomenta la línea de `appsettings.Development.json`.
+
+### Cliente de la API
+
+El frontend no escribe a mano ni rutas ni tipos: al compilar el backend se actualiza `api/openapi.json`, y
+`npm start` / `npm run build` generan de ahí `src/app/core/api/schema.ts`. Tras cambiar un endpoint, compila el
+backend y ejecuta `npm run generate:api`; si algo del frontend ya no encaja, TypeScript lo marca. `openapi.json`
+sí va a git, porque el despliegue del frontend lo necesita.
+
+```bash
+dotnet test api   # pruebas del backend, sin red
+```
+
+Los comandos `npm` de abajo se ejecutan desde `frontend/`.
 
 ## Lista de cartas de Genesys
 
 ```bash
-npm run data:genesys   # regenera public/genesys-cards.json
+npm run data:genesys   # regenera api/FortalezaTcg.Api/Data/genesys-cards.json
 ```
 
 Descarga de la API de YGOPRODeck las cartas que cuestan puntos en Genesys (unas 750) y las
 normaliza a los campos que usa la vista. Hay que volver a correrlo cuando Konami actualice
-la lista de puntos; el JSON guarda la fecha de generación y la vista la muestra al pie.
+la lista de puntos y volver a desplegar el backend; el JSON guarda la fecha de generación y la vista la muestra al pie.
 
 ## Build de producción
 
@@ -27,18 +61,43 @@ la lista de puntos; el JSON guarda la fecha de generación y la vista la muestra
 npm run build
 ```
 
-Genera `dist/angular-app/browser` (sitio estático prerenderizado, una página por ruta) y `dist/angular-app/server` (servidor Node opcional para SSR bajo demanda).
+Genera `frontend/dist/angular-app/browser` (sitio estático prerenderizado, una página por ruta) y `frontend/dist/angular-app/server` (servidor Node opcional para SSR bajo demanda).
+
+## Despliegue
+
+Cada push a `main` ejecuta `.github/workflows/deploy.yml`: pruebas → imagen del backend en GitHub Container
+Registry → Render → espera a que responda la versión nueva → frontend en GitHub Pages. Si algo falla, la web
+publicada no cambia. En los pull requests solo se prueba y se compila.
+
+El backend corre en el plan gratuito de Render: 750 horas al mes (alcanza para un servicio) y se duerme tras
+15 minutos sin tráfico, por lo que la primera visita puede tardar cerca de un minuto. Debe haber **una sola
+instancia**: los cambios se serializan y se avisan en vivo desde la memoria del proceso.
+
+### Configuración inicial (una vez)
+
+1. Sube los cambios a `main`. El workflow publica la imagen y se detiene en "Deploy the image to Render".
+2. En GitHub: tu perfil → Packages → `fortaleza-tcg-api` → Package settings → cambia la visibilidad a **Public**.
+3. En [Render](https://dashboard.render.com): New → Blueprint → elige este repositorio (lee `render.yaml`).
+4. Si la dirección del servicio no es la de `frontend/.env.production`, corrígela ahí.
+5. En Render: el servicio → Settings → **Deploy Hook**, cópialo. En GitHub: Settings → Secrets and variables →
+   Actions → New repository secret, con nombre `RENDER_DEPLOY_HOOK`.
+6. Vuelve a ejecutar el workflow desde la pestaña Actions.
+
+Si el frontend se publica en otro dominio, agrégalo a `Cors:Origins` en `appsettings.json`.
 
 ## Estructura
 
-- `src/app/core/` — modelos, lógica de dominio (emparejamiento suizo, clasificaciones) y servicios (`TournamentService`, `ClockService`, etc.), independientes de la UI.
-- `src/app/ui/` — librería de componentes/directivas de UI reutilizables (botón, card, diálogos, tabs, tabla, etc.).
-- `src/app/features/tournament/` — componentes propios del torneo (registro, emparejamientos, tabla de posiciones, controles).
-- `src/app/pages/` — las 5 páginas enrutadas: torneo (`/`), juez (`/judge`), lista Genesys (`/genesys-list`), life points (`/life-points`) y Angelechy (`/angelechy`).
-- `src/app/layout/` — cabecera, menú de navegación y reloj de ronda, compartidos por toda la app.
+- `api/FortalezaTcg.Api/` — backend:
+  - `Domain/` — reglas puras: emparejamiento suizo, clasificaciones, cambios del torneo, búsqueda Genesys y juegos de Dinámicas.
+  - `Services/` — estado y orquestación; `Infrastructure/` — Firebase, YGOPRODeck y eventos en vivo; `Endpoints/` — rutas HTTP.
 
-La persistencia del torneo y del reloj de ronda se hace contra Firebase Realtime Database (nodos `torneo` y `reloj`, vía REST) (no hay backend propio); los contadores de life points/Angelechy usan `localStorage`.
+- `frontend/src/app/core/` — modelos, cliente de la API y servicios (`TournamentService`, `ClockService`, etc.), independientes de la UI.
+- `frontend/src/app/ui/` — librería de componentes/directivas de UI reutilizables (botón, card, diálogos, tabs, tabla, etc.).
+- `frontend/src/app/features/tournament/` — componentes propios del torneo (registro, emparejamientos, tabla de posiciones, controles).
+- `frontend/src/app/pages/` — las 5 páginas enrutadas: torneo (`/`), juez (`/judge`), lista Genesys (`/genesys-list`), life points (`/life-points`) y Angelechy (`/angelechy`).
+- `frontend/src/app/layout/` — cabecera, menú de navegación y reloj de ronda, compartidos por toda la app.
 
-La lista de Genesys es un dataset estático (`public/genesys-cards.json`) que se descarga una
-vez por sesión desde el navegador. El filtrado, ordenamiento y agrupado viven en
-`src/app/core/lib/genesys-filter.ts`, independientes de la UI.
+La persistencia del torneo y del reloj de ronda la hace el backend contra Firebase Realtime Database (nodos `torneo` y `reloj`, vía REST), y avisa de cada cambio a todos los dispositivos por `/api/events` (server-sent events); los contadores de life points/Angelechy usan `localStorage`.
+
+La lista de Genesys es un dataset estático que el backend carga al arrancar; el filtrado, ordenamiento y
+agrupado viven en `api/FortalezaTcg.Api/Domain/Genesys.cs`.
