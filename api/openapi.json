@@ -171,6 +171,141 @@
         }
       }
     },
+    "/api/login": {
+      "post": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/results": {
+      "get": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultsView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "FortalezaTcg.Api"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPointsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultsView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/tournament": {
       "get": {
         "tags": [
@@ -1076,6 +1211,27 @@
         }
       },
       "JsonElement": { },
+      "LoginRequest": {
+        "required": [
+          "user",
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "password": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "Match": {
         "required": [
           "playerId1",
@@ -1106,6 +1262,33 @@
           "isSubmitted": {
             "type": "boolean",
             "default": false
+          }
+        }
+      },
+      "MonthRanking": {
+        "required": [
+          "month",
+          "dates",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "description": "yyyy-MM."
+          },
+          "dates": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RankingRow"
+            }
           }
         }
       },
@@ -1143,12 +1326,69 @@
           }
         }
       },
+      "PointsInput": {
+        "required": [
+          "name",
+          "points"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "points": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "null removes the player's points on that date.",
+            "format": "double"
+          }
+        }
+      },
       "PoolMode": {
         "enum": [
           "list",
           "random"
         ],
         "description": "List: the curated Dinámicas list. Random: any card in the game."
+      },
+      "RankingRow": {
+        "required": [
+          "position",
+          "name",
+          "points",
+          "total"
+        ],
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "integer",
+            "description": "Shared by players with the same total.",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": [
+                "null",
+                "number"
+              ],
+              "format": "double"
+            },
+            "description": "One per date of the month, in the same order; null when the player has none that day."
+          },
+          "total": {
+            "type": "number",
+            "format": "double"
+          }
+        }
       },
       "ResultInput": {
         "required": [
@@ -1175,6 +1415,29 @@
           "p2Games": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "ResultsView": {
+        "required": [
+          "months",
+          "players"
+        ],
+        "type": "object",
+        "properties": {
+          "months": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MonthRanking"
+            },
+            "description": "Newest first."
+          },
+          "players": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Everyone who has ever been in a month."
           }
         }
       },
@@ -1226,6 +1489,40 @@
           "started",
           "finished"
         ]
+      },
+      "Session": {
+        "required": [
+          "user",
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          }
+        }
+      },
+      "SetPointsRequest": {
+        "required": [
+          "date",
+          "entries"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PointsInput"
+            }
+          }
+        }
       },
       "StandingsPlayer": {
         "required": [

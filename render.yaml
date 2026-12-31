@@ -9,3 +9,10 @@ services:
     plan: free
     region: ohio
     healthCheckPath: /health
+    envVars:
+      # Firma las sesiones; sin ella se cierran cada vez que el servicio se duerme.
+      - key: Auth__Key
+        generateValue: true
+      # Secreto de la base de datos de Firebase (ver README). Se pone a mano en Render.
+      - key: Firebase__Secret
+        sync: false

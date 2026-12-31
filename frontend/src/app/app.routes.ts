@@ -18,6 +18,14 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/angelechy/angelechy.component').then((m) => m.AngelechyComponent),
   },
   {
+    path: 'resultados',
+    loadComponent: () => import('./pages/results/results.component').then((m) => m.ResultsComponent),
+  },
+  {
+    path: 'resultados/editar',
+    loadComponent: () => import('./pages/results/results-editor.component').then((m) => m.ResultsEditorComponent),
+  },
+  {
     path: 'dinamicas',
     loadComponent: () => import('./pages/dinamicas/dinamicas.component').then((m) => m.DinamicasComponent),
   },

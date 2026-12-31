@@ -23,6 +23,7 @@ public static class ErrorHandling
             {
                 ConflictException conflict => (StatusCodes.Status409Conflict, (object)conflict.Latest),
                 DomainException => (StatusCodes.Status400BadRequest, new ApiError(error.Message)),
+                UnauthorizedAccessException => (StatusCodes.Status401Unauthorized, new ApiError(error.Message)),
                 BadHttpRequestException bad => (bad.StatusCode, new ApiError("Solicitud no válida.")),
                 // Firebase or YGOPRODeck is down, slow or sent something unreadable.
                 HttpRequestException or TaskCanceledException or JsonException =>

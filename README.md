@@ -1,6 +1,6 @@
 # YGO Tournament Manager
 
-Gestor de torneos suizos de Yu-Gi-Oh!: registro de jugadores, emparejamientos automáticos o manuales, carga de resultados, tabla de clasificaciones con desempates (OTP, GW%, OGW%), vista de juez para administrar rondas, reloj de ronda con notificaciones, y dos utilidades independientes (contador de life points y "Angelechy").
+Gestor de torneos suizos de Yu-Gi-Oh!: registro de jugadores, emparejamientos automáticos o manuales, carga de resultados, tabla de clasificaciones con desempates (OTP, GW%, OGW%), vista de juez para administrar rondas, reloj de ronda con notificaciones, ranking de resultados mensuales, y dos utilidades independientes (contador de life points y "Angelechy").
 
 Frontend en **Angular 19** (standalone components, signals, SSR) y **Tailwind CSS**; backend en **C#** (ASP.NET Core, .NET 10) en `api/`.
 
@@ -45,6 +45,24 @@ dotnet test api   # pruebas del backend, sin red
 
 Los comandos `npm` de abajo se ejecutan desde `frontend/`.
 
+## Resultados mensuales
+
+Cualquiera ve el ranking; para anotar puntos hay que iniciar sesión. Cada mes aparece solo al anotar sus primeros
+puntos. Hasta el primer cambio guardado se muestra `api/FortalezaTcg.Api/Data/initial-results.json` (diciembre de 2026).
+
+Se guardan en el nodo `resultados` de Firebase, que las reglas mantienen **cerrado**: si se abriera, cualquiera podría
+cambiarlos sin pasar por el login. El backend entra con el secreto de la base de datos, en la variable de entorno
+`Firebase__Secret` (consola de Firebase → Configuración del proyecto → Cuentas de servicio → Secretos de la base de
+datos). Sin él, la vista responde "El servicio no está disponible". Nunca lo subas a git.
+
+Los usuarios están en `Auth:Users` de `appsettings.json`, con la contraseña cifrada. Para cambiar una:
+
+```bash
+dotnet run --project api/FortalezaTcg.Api -- hash-password "nueva contraseña"
+```
+
+y pega el resultado ahí o, mejor, en la variable de entorno `Auth__Users__Admin` de Render, que manda sobre el archivo.
+
 ## Build de producción
 
 ```bash
@@ -84,7 +102,7 @@ Si el frontend se publica en otro dominio, agrégalo a `Cors:Origins` en `appset
 - `frontend/src/app/core/` — modelos, cliente de la API y servicios (`TournamentService`, `ClockService`, etc.), independientes de la UI.
 - `frontend/src/app/ui/` — librería de componentes/directivas de UI reutilizables (botón, card, diálogos, tabs, tabla, etc.).
 - `frontend/src/app/features/tournament/` — componentes propios del torneo (registro, emparejamientos, tabla de posiciones, controles).
-- `frontend/src/app/pages/` — las páginas enrutadas: torneo (`/`), juez (`/judge`), life points (`/life-points`), Angelechy (`/angelechy`) y Dinámicas (`/dinamicas`).
+- `frontend/src/app/pages/` — las páginas enrutadas: torneo (`/`), juez (`/judge`), resultados mensuales (`/resultados`, y `/resultados/editar` con usuario), life points (`/life-points`), Angelechy (`/angelechy`) y Dinámicas (`/dinamicas`).
 - `frontend/src/app/layout/` — cabecera, menú de navegación y reloj de ronda, compartidos por toda la app.
 
 La persistencia del torneo y del reloj de ronda la hace el backend contra Firebase Realtime Database (nodos `torneo` y `reloj`, vía REST), y avisa de cada cambio a todos los dispositivos por `/api/events` (server-sent events); los contadores de life points/Angelechy usan `localStorage`.

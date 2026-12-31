@@ -1,0 +1,108 @@
+<main class="mx-auto w-full max-w-4xl space-y-4 p-3 sm:p-6">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-xl font-semibold sm:text-2xl">Editar resultados</h1>
+    <div class="flex flex-wrap gap-2">
+      <a appButton variant="outline" routerLink="/resultados">
+        <lucide-icon name="ArrowLeft" [size]="16" />
+        Ver ranking
+      </a>
+      @if (auth.session()) {
+        <button appButton variant="ghost" (click)="auth.logout()">Cerrar sesión</button>
+      }
+    </div>
+  </div>
+
+  @if (!auth.session()) {
+    <app-login-form />
+  } @else if (results.view()) {
+    <form class="space-y-4 rounded-lg border bg-card p-4" (ngSubmit)="save()">
+      <div class="space-y-2 sm:max-w-48">
+        <label appLabel for="result-date">Fecha</label>
+        <input appInput id="result-date" name="date" type="date" class="[color-scheme:dark]" [(ngModel)]="date" />
+      </div>
+
+      <div class="space-y-2">
+        <div class="grid grid-cols-[1fr_5.5rem_2.5rem] gap-2 text-sm font-medium" aria-hidden="true">
+          <span>Duelista</span>
+          <span>Puntos</span>
+        </div>
+        @for (row of rows(); track row.id; let i = $index, last = $last) {
+          <div class="grid grid-cols-[1fr_5.5rem_2.5rem] items-center gap-2">
+            <app-player-combobox
+              [inputId]="'player-' + row.id"
+              [players]="results.view()!.players"
+              [name]="row.name"
+              (nameChange)="change(row.id, { name: $event })"
+            />
+            <input
+              appInput
+              [id]="'points-' + row.id"
+              [name]="'points-' + row.id"
+              type="number"
+              inputmode="decimal"
+              min="0"
+              step="0.5"
+              [attr.aria-label]="'Puntos' + (row.name ? ' de ' + row.name : '')"
+              [ngModel]="row.points"
+              (ngModelChange)="change(row.id, { points: $event })"
+              (keydown.enter)="focusNext($event, i)"
+            />
+            @if (!last) {
+              <button
+                appButton
+                type="button"
+                variant="ghost"
+                size="icon"
+                [attr.aria-label]="'Descartar la fila de ' + (row.name || 'este jugador')"
+                (click)="discard(row.id)"
+              >
+                <lucide-icon name="X" [size]="16" />
+              </button>
+            }
+            @if (row.isRepeated) {
+              <p class="col-span-3 text-sm text-danger">Este jugador ya está más arriba.</p>
+            } @else if (row.canRemove) {
+              <p class="col-span-3 flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
+                @if (row.current !== null) {
+                  Ya tiene {{ row.current }} pts el {{ dayLabel(date()) }}; al guardar se reemplazan.
+                } @else {
+                  Está en la lista del mes sin puntos.
+                }
+                <button type="button" class="py-1 text-danger underline-offset-4 hover:underline" [disabled]="busy()" (click)="remove(row)">
+                  {{ row.current !== null ? 'Borrar esos puntos' : 'Quitar de la lista' }}
+                </button>
+              </p>
+            } @else if (row.isNew) {
+              <p class="col-span-3 text-sm text-muted-foreground">Jugador nuevo: se añadirá a la lista.</p>
+            }
+          </div>
+        }
+      </div>
+
+      <button appButton type="submit" [disabled]="!canSave()">
+        <lucide-icon name="Save" [size]="16" />
+        {{ count() > 1 ? 'Guardar ' + count() + ' jugadores' : 'Guardar' }}
+      </button>
+    </form>
+
+    @if (month(); as month) {
+      <h2 class="text-lg font-semibold">{{ monthLabel(month.month) }}</h2>
+      <p class="text-sm text-muted-foreground">Toca una casilla para cambiar sus puntos.</p>
+      <app-results-table [month]="month" [editable]="true" (pick)="pick($event)" />
+    } @else if (date()) {
+      <p class="py-8 text-center text-muted-foreground">
+        {{ monthLabel(date()) }} aún no tiene resultados. La lista se crea al guardar los primeros puntos.
+      </p>
+    }
+  } @else if (results.error()) {
+    <div class="space-y-3 py-8 text-center">
+      <p role="alert" class="text-danger">{{ results.error() }}</p>
+      <button appButton (click)="results.load()">Reintentar</button>
+    </div>
+  } @else {
+    <p class="flex flex-col items-center gap-3 py-8 text-center text-muted-foreground">
+      <lucide-icon name="Loader2" [size]="32" class="animate-spin" />
+      Cargando resultados...
+    </p>
+  }
+</main>
