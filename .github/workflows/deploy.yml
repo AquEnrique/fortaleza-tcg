@@ -1,13 +1,11 @@
 name: Test and deploy
 
-# Pull requests: tests and builds only.
-# main: tests -> backend image -> Render -> frontend on GitHub Pages, in that order, so the
+# Only runs on changes to main (or by hand, from the Actions tab): tests -> backend image -> Render -> frontend on GitHub Pages, in that order, so the
 # published site never talks to a backend older than the one it was built for.
 on:
   push:
     branches: [main]
     paths-ignore: ['**.md']
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -15,7 +13,6 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   IMAGE: ghcr.io/aquenrique/fortaleza-tcg-api
@@ -53,13 +50,12 @@ jobs:
       # Takes the backend's address from frontend/.env.production.
       - run: npm run build:gh-pages
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
         with:
           path: frontend/dist/angular-app/browser
 
   deploy-api:
     needs: [test-api, build-frontend]
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
